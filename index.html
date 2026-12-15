@@ -1,0 +1,2993 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Headmasters Salon &amp; Academy | Asia's Most Awarded Premium Salon Chain — Since 2002</title>
+  <meta
+    name="description"
+    content="Headmasters Salon & Academy — Transforming the salon industry since 2002. 40+ Luxury Salons across 27+ cities, 15+ International Beauty Academies, Certificate Tracker, Franchise Opportunities & Careers."
+  />
+  <!-- Custom Split-Panel Magenta HM Monogram Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 88'%3E%3Crect x='2' y='2' width='116' height='84' rx='10' fill='%231C181B'/%3E%3Crect x='8' y='8' width='50' height='72' rx='4' fill='%23C85799'/%3E%3Crect x='62' y='8' width='50' height='72' rx='4' fill='%23C85799'/%3E%3Cline x1='8' y1='21' x2='58' y2='21' stroke='%231C181B' stroke-width='2.5' stroke-opacity='0.32'/%3E%3Cline x1='62' y1='21' x2='112' y2='21' stroke='%231C181B' stroke-width='2.5' stroke-opacity='0.32'/%3E%3Cpath d='M21 31V65M45 31V65M21 48H45' stroke='%231C181B' stroke-width='7.5' stroke-linecap='square'/%3E%3Cpath d='M73 65V32L87 51L101 32V65' fill='none' stroke='%231C181B' stroke-width='7.5' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Classical Editorial Serif + Clean Geometric Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS with Custom Six-Color Palette Tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cognacWalnut: '#A05E32',
+            botanicalEmerald: '#445F46',
+            espressoUmber: '#4D3C37',
+            deepUmber: '#17110F',
+            velvetUmber: '#241B18',
+            cardUmber: '#2D221E',
+            champagneSand: '#C2B295',
+            warmAlabaster: '#F6F1E9',
+            softSand: '#EBE3D5',
+            antiqueBrass: '#BD9B62',
+            academyMagenta: '#C85799'
+          },
+          fontFamily: {
+            editorial: ['Cinzel', 'Georgia', 'serif'],
+            accentSerif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons & GSAP + ScrollTrigger -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Verified Real-Photo Fallback Handler (Never uses external stock URLs) -->
+  <script>
+    window.handleRealPhotoFallback = function (imgEl, altPhoto, label) {
+      if (!imgEl) return;
+      if (altPhoto && !imgEl.dataset.triedAlt) {
+        imgEl.dataset.triedAlt = 'true';
+        imgEl.src = altPhoto;
+        return;
+      }
+      if (imgEl.dataset.fallbackDone === 'true') return;
+      imgEl.dataset.fallbackDone = 'true';
+      const safeLabel = (label || 'HEADMASTERS SALON & ACADEMY').replace(/[<>&'"]/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650" viewBox="0 0 900 650"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4D3C37"/><stop offset="55%" stop-color="#A05E32"/><stop offset="100%" stop-color="#445F46"/></linearGradient></defs><rect width="900" height="650" fill="url(#g)"/><rect x="28" y="28" width="844" height="594" fill="none" stroke="#BD9B62" stroke-width="2" stroke-opacity="0.7"/><g transform="translate(390, 185)"><rect x="2" y="2" width="116" height="84" rx="10" fill="#1C181B"/><rect x="8" y="8" width="50" height="72" rx="4" fill="#C85799"/><rect x="62" y="8" width="50" height="72" rx="4" fill="#C85799"/><line x1="8" y1="21" x2="58" y2="21" stroke="#1C181B" stroke-width="2.5" stroke-opacity="0.32"/><line x1="62" y1="21" x2="112" y2="21" stroke="#1C181B" stroke-width="2.5" stroke-opacity="0.32"/><path d="M21 31V65M45 31V65M21 48H45" stroke="#1C181B" stroke-width="7.5" stroke-linecap="square"/><path d="M73 65V32L87 51L101 32V65" fill="none" stroke="#1C181B" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/></g><text x="450" y="325" fill="#C2B295" font-family="Georgia,serif" font-size="30" font-weight="bold" text-anchor="middle" letter-spacing="4">HEADMASTERS</text><text x="450" y="366" fill="#F6F1E9" font-family="sans-serif" font-size="16" text-anchor="middle" letter-spacing="2">${safeLabel}</text></svg>`;
+      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    };
+  </script>
+
+  <style>
+    :root {
+      --glass-border: rgba(189, 155, 98, 0.42);
+      --glass-bg: rgba(246, 241, 233, 0.86);
+      --spotlight-glow: rgba(160, 94, 50, 0.14);
+    }
+
+    html.dark {
+      --glass-border: rgba(189, 155, 98, 0.36);
+      --glass-bg: rgba(45, 34, 30, 0.80);
+      --spotlight-glow: rgba(189, 155, 98, 0.18);
+    }
+
+    body {
+      overflow-x: hidden;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    /* Architectural Brass & Umber Glassmorphism */
+    .brass-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 rgba(194, 178, 149, 0.22),
+        0 20px 44px -18px rgba(23, 17, 15, 0.55);
+    }
+
+    /* Fluted Walnut Slat Texture */
+    .fluted-ribs {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(189, 155, 98, 0.08) 0px,
+        rgba(189, 155, 98, 0.08) 2px,
+        transparent 2px,
+        transparent 14px
+      );
+    }
+
+    /* Ambient Aurora Mesh in User's 6-Color Palette */
+    @keyframes auroraFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(2.5%, -2.5%, 0) scale(1.06); }
+    }
+
+    .aurora-blob {
+      animation: auroraFloat 18s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    /* Animated 6-Color Palette Border Beam */
+    @keyframes beamRotate {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .palette-border-beam {
+      position: relative;
+      border-radius: 1.5rem;
+      padding: 1.5px;
+      background: linear-gradient(125deg, #A05E32, #BD9B62, #445F46, #C85799, #C2B295, #4D3C37);
+      background-size: 300% 300%;
+      animation: beamRotate 9s linear infinite;
+    }
+
+    /* Shimmer CTA Sweep */
+    @keyframes shimmerGlide {
+      0% { transform: translateX(-130%) skewX(-18deg); }
+      100% { transform: translateX(250%) skewX(-18deg); }
+    }
+
+    .shimmer-cta {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shimmer-cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+      transform: translateX(-130%) skewX(-18deg);
+    }
+
+    .shimmer-cta:hover::after {
+      animation: shimmerGlide 0.85s ease forwards;
+    }
+
+    /* Cursor-Following Spotlight Card */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--spotlight-glow),
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Holographic Brass & Emerald Sheen */
+    .holo-foil {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .holo-foil::after {
+      content: "";
+      position: absolute;
+      inset: -100%;
+      background: linear-gradient(
+        115deg,
+        transparent 38%,
+        rgba(189, 155, 98, 0.18) 47%,
+        rgba(200, 87, 153, 0.12) 51%,
+        rgba(68, 95, 70, 0.18) 55%,
+        transparent 64%
+      );
+      transform: translateX(-45%) rotate(8deg);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .holo-foil:hover::after {
+      transform: translateX(45%) rotate(8deg);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .orbit-seal {
+      animation: spinSlow 48s linear infinite;
+    }
+
+    @keyframes ribbonMarquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: ribbonMarquee 36s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* EdgeBlurCarousel Caption & Active Dot Progress Transitions */
+    .caption-morph {
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .caption-morph.is-swapping {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    @keyframes dotFillProgress {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    .dot-progress-bar {
+      transform-origin: left center;
+      animation: dotFillProgress var(--autoplay-ms, 3200ms) linear forwards;
+    }
+    #headmastersEdgeCarousel:hover .dot-progress-bar {
+      animation-play-state: paused;
+    }
+
+    .spring-press {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      will-change: transform;
+    }
+
+    .spring-press:hover {
+      transform: translateY(-2px);
+    }
+
+    .spring-press:active {
+      transform: scale(0.96);
+    }
+
+    .dock-btn {
+      transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+
+    .dock-btn:hover {
+      transform: translateY(-4px) scale(1.07);
+    }
+
+    .scroll-spine {
+      position: fixed;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 150px;
+      border-radius: 9999px;
+      background: rgba(189, 155, 98, 0.2);
+      z-index: 35;
+      pointer-events: none;
+    }
+
+    .scroll-spine-bar {
+      width: 100%;
+      height: 0%;
+      border-radius: 9999px;
+      background: linear-gradient(to bottom, #A05E32, #BD9B62, #445F46, #C85799);
+      box-shadow: 0 0 12px rgba(189, 155, 98, 0.6);
+    }
+
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-blob,
+      .palette-border-beam,
+      .orbit-seal,
+      .marquee-track,
+      .dot-progress-bar,
+      .shimmer-cta::after {
+        animation: none !important;
+      }
+      .reveal-up {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-warmAlabaster text-espressoUmber dark:bg-deepUmber dark:text-champagneSand font-sans antialiased selection:bg-cognacWalnut selection:text-warmAlabaster dark:selection:bg-antiqueBrass dark:selection:text-deepUmber transition-colors duration-300">
+  <!-- Ambient Chandelier Sparkle & Palette-Burst Canvas -->
+  <canvas id="chandelier-canvas" aria-hidden="true" class="fixed inset-0 pointer-events-none z-10"></canvas>
+
+  <!-- Ambient Aurora Backdrop (#A05E32, #445F46, #C85799, #BD9B62) -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="aurora-blob absolute -top-32 -left-24 w-[34rem] h-[34rem] rounded-full bg-cognacWalnut/18 dark:bg-cognacWalnut/22 blur-[130px]"></div>
+    <div class="aurora-blob absolute top-[35%] -right-32 w-[30rem] h-[30rem] rounded-full bg-botanicalEmerald/18 dark:bg-botanicalEmerald/28 blur-[130px]" style="animation-delay: -6s;"></div>
+    <div class="aurora-blob absolute -bottom-36 left-[24%] w-[28rem] h-[28rem] rounded-full bg-academyMagenta/12 dark:bg-academyMagenta/16 blur-[120px]" style="animation-delay: -12s;"></div>
+  </div>
+
+  <!-- Top Palette Tracing Beam -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 pointer-events-none">
+    <div id="top-tracing-beam" class="h-full w-0 bg-gradient-to-r from-cognacWalnut via-antiqueBrass via-botanicalEmerald to-academyMagenta transition-[width] duration-75"></div>
+  </div>
+
+  <!-- Right Viewport Scroll Spine -->
+  <div class="scroll-spine hidden md:block" aria-hidden="true">
+    <div id="right-scroll-spine" class="scroll-spine-bar"></div>
+  </div>
+
+  <!-- EDITORIAL HEADER (Matching All headmasters.in Navigation Items) -->
+  <header class="sticky top-0 z-40 border-b border-antiqueBrass/30 bg-warmAlabaster/90 dark:bg-deepUmber/90 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <!-- Signature [H][E][A][D] MASTERS "experience unlimited" Brand Lockup -->
+      <a href="#top" aria-label="HEADMASTERS — experience unlimited" class="inline-flex flex-col items-stretch group focus:outline-none shrink-0 select-none">
+        <div class="flex items-center gap-[3px] sm:gap-1 leading-none">
+          <!-- Four Magenta Tiles: H E A D -->
+          <span class="w-[21px] h-[22px] sm:w-[25px] sm:h-[26px] bg-academyMagenta text-white font-sans font-medium text-xs sm:text-[15px] inline-flex items-center justify-center rounded-[2px] shadow-sm group-hover:brightness-110 transition">
+            H
+          </span>
+          <span class="w-[21px] h-[22px] sm:w-[25px] sm:h-[26px] bg-academyMagenta text-white font-sans font-medium text-xs sm:text-[15px] inline-flex items-center justify-center rounded-[2px] shadow-sm group-hover:brightness-110 transition">
+            E
+          </span>
+          <span class="w-[21px] h-[22px] sm:w-[25px] sm:h-[26px] bg-academyMagenta text-white font-sans font-medium text-xs sm:text-[15px] inline-flex items-center justify-center rounded-[2px] shadow-sm group-hover:brightness-110 transition">
+            A
+          </span>
+          <span class="w-[21px] h-[22px] sm:w-[25px] sm:h-[26px] bg-academyMagenta text-white font-sans font-medium text-xs sm:text-[15px] inline-flex items-center justify-center rounded-[2px] shadow-sm group-hover:brightness-110 transition">
+            D
+          </span>
+          <!-- Spaced Uppercase: M A S T E R S -->
+          <span class="pl-1 sm:pl-1.5 font-sans font-normal text-[14px] sm:text-[17px] tracking-[0.26em] text-espressoUmber dark:text-white uppercase">
+            MASTERS
+          </span>
+        </div>
+        <!-- Lowercase Tracked Sub-Tagline: experience unlimited -->
+        <span class="mt-1.5 text-[9px] sm:text-[10.5px] font-sans font-normal tracking-[0.34em] text-espressoUmber/85 dark:text-warmAlabaster/90 lowercase text-justify leading-none">
+          experience&nbsp;&nbsp;unlimited
+        </span>
+      </a>
+
+      <!-- Full Desktop Navigation Matching headmasters.in -->
+      <nav class="hidden xl:flex items-center gap-5 text-[11px] font-bold uppercase tracking-wider" aria-label="Primary Navigation">
+        <a href="#our-story" class="spring-press hover:text-cognacWalnut dark:hover:text-antiqueBrass transition">About Us</a>
+        <a href="#our-glimpse" class="spring-press hover:text-cognacWalnut dark:hover:text-antiqueBrass transition">Our Glimpse</a>
+        <a href="#services-offered" class="spring-press hover:text-cognacWalnut dark:hover:text-antiqueBrass transition">Services</a>
+        <a href="#academy-hub" class="spring-press hover:text-academyMagenta transition">Academy</a>
+        <a href="#franchise-hub" class="spring-press hover:text-botanicalEmerald dark:hover:text-antiqueBrass transition">Franchise</a>
+        <a href="#our-branches" class="spring-press hover:text-cognacWalnut dark:hover:text-antiqueBrass transition">Branches (27+)</a>
+        <a href="#testimonials-section" class="spring-press hover:text-cognacWalnut dark:hover:text-antiqueBrass transition">They Said</a>
+        <a href="#careers-section" class="spring-press hover:text-academyMagenta transition">Join Our Team</a>
+      </nav>
+
+      <!-- Dual-Theme Toggle & Book / Enquire CTA -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          aria-label="Toggle Champagne Sand Light and Espresso Umber Dark Theme"
+          class="spring-press p-2.5 rounded-xl brass-glass text-espressoUmber dark:text-antiqueBrass hover:border-antiqueBrass transition flex items-center gap-2 text-xs font-bold"
+        >
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:inline"></i>
+          <i data-lucide="moon" class="w-4 h-4 inline dark:hidden"></i>
+          <span class="hidden sm:inline" id="theme-mode-label">Champagne Sand</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openBookingPreset('salon', 'Patiala — Bhupindra Rd Flagship')"
+          class="shimmer-cta magnetic-btn px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-cognacWalnut via-espressoUmber to-botanicalEmerald dark:from-antiqueBrass dark:to-cognacWalnut text-warmAlabaster dark:text-deepUmber font-extrabold text-xs sm:text-sm shadow-lg"
+        >
+          Enquire / Book
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SECTION 1: INVERTED SPLIT-AXIS EDITORIAL HERO (USING LUXURY INTERIOR PHOTOS — NO OFFICE EXTERIOR) -->
+    <section class="relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- LEFT 45% (5 cols): Arched Walnut & Emerald Reception Interior Frame + Floating Capsule Salon Preview -->
+        <div class="lg:col-span-5 relative order-2 lg:order-1">
+          <!-- Rotating Antique Brass Filigree Seal -->
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 260 260"
+            class="orbit-seal hidden sm:block absolute -top-10 -left-10 w-56 h-56 text-antiqueBrass/40 dark:text-antiqueBrass/30 pointer-events-none z-0"
+          >
+            <circle cx="130" cy="130" r="118" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 7" />
+            <circle cx="130" cy="130" r="98" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="14 6 2 6" />
+            <polygon points="130,6 134,18 126,18" fill="currentColor" />
+            <polygon points="130,254 134,242 126,242" fill="currentColor" />
+            <polygon points="6,130 18,134 18,126" fill="currentColor" />
+            <polygon points="254,130 242,134 242,126" fill="currentColor" />
+          </svg>
+
+          <!-- Arched Architectural Frame: Signature Walnut Slat Wall & Emerald Velvet Reception -->
+          <div id="hero-arch-card" class="tilt-card relative z-10 rounded-t-[7.5rem] rounded-b-3xl overflow-hidden border-2 border-antiqueBrass/70 shadow-2xl bg-espressoUmber transition-transform duration-200">
+            <img
+              src="Screenshot 2026-12-15 215506.jpg"
+              alt="Headmasters luxury reception lounge with warm cognac walnut slats, 3D metallic HEADMASTERS letters, emerald velvet sofa, and geometric marble tiles"
+              onerror="handleRealPhotoFallback(this, 'Screenshot 2026-12-15 215737.jpg', 'HEADMASTERS LUXURY RECEPTION')"
+              class="w-full h-[380px] sm:h-[465px] object-cover object-center"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-deepUmber/90 via-deepUmber/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 text-xs text-warmAlabaster">
+              <span class="px-3 py-1 rounded-full bg-espressoUmber/90 border border-antiqueBrass/60 backdrop-blur-md font-bold tracking-wider uppercase text-[11px]">
+                Since 2002 • Chandigarh Roots
+              </span>
+              <a
+                href="#our-branches"
+                class="px-3 py-1 rounded-full bg-academyMagenta text-white font-bold hover:brightness-110 transition flex items-center gap-1"
+              >
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                40+ Salons • 27+ Cities
+              </a>
+            </div>
+          </div>
+
+          <!-- Floating Couture Hair Floor Preview Card (Gold Capsule Mirrors & Olive-Sage Chairs) -->
+          <div
+            id="hero-reception-float"
+            class="z-20 brass-glass fluted-ribs holo-foil rounded-2xl p-3.5 sm:p-4 max-w-[300px] shadow-2xl border border-antiqueBrass/70 -mt-12 ml-auto mr-2 sm:-mr-6 relative"
+          >
+            <div class="flex items-center gap-3">
+              <img
+                src="Screenshot 2026-12-15 215737.jpg"
+                alt="Headmasters couture hair floor with four illuminated gold capsule mirrors and olive-sage styling chairs"
+                onerror="handleRealPhotoFallback(this, 'Screenshot 2026-12-15 220046.jpg', 'COUTURE HAIR FLOOR')"
+                class="w-16 h-16 rounded-xl object-cover border border-antiqueBrass/60 shrink-0"
+              />
+              <div>
+                <span class="inline-block text-[10px] uppercase tracking-widest font-bold text-botanicalEmerald dark:text-antiqueBrass">
+                  Asia's Most Awarded
+                </span>
+                <p class="font-editorial text-xs sm:text-sm font-bold leading-snug">
+                  Hair • Makeup • Skin • Nails &amp; Aesthetics
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT 55% (7 cols): Editorial Typography, Dual CTAs & 4 Verified Scale Metrics -->
+        <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full brass-glass text-xs font-bold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-academyMagenta animate-pulse"></span>
+            <span class="text-cognacWalnut dark:text-antiqueBrass uppercase tracking-widest">Asia's Most Awarded Premium Salon Chain</span>
+            <span class="opacity-40">•</span>
+            <span>Since 2002</span>
+          </div>
+
+          <h1 class="font-editorial text-3xl sm:text-5xl lg:text-[3.3rem] font-bold leading-[1.12] tracking-tight">
+            Transforming the Salon Industry with <span class="text-cognacWalnut dark:text-antiqueBrass">Luxurious</span> Experiences.
+          </h1>
+
+          <p class="text-base sm:text-lg text-espressoUmber/85 dark:text-champagneSand/90 max-w-2xl leading-relaxed">
+            Started in 2002 in <strong class="text-espressoUmber dark:text-warmAlabaster">The City Beautiful, Chandigarh</strong>, Headmasters Salon &amp; Academy is your one-stop destination for world-class <strong class="text-cognacWalnut dark:text-antiqueBrass">Hair, Makeup, Skin, Nail &amp; Aesthetics</strong> services, 15+ international beauty academies, and nationwide salon &amp; studio franchises.
+          </p>
+
+          <!-- Magnetic Dual CTAs -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <button
+              type="button"
+              onclick="openBookingPreset('salon', 'Patiala — Bhupindra Rd Flagship')"
+              class="shimmer-cta magnetic-btn px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cognacWalnut via-espressoUmber to-cognacWalnut dark:from-antiqueBrass dark:via-cognacWalnut dark:to-antiqueBrass text-warmAlabaster dark:text-deepUmber font-extrabold text-sm shadow-xl flex items-center gap-2.5"
+            >
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              Book Salon Appointment
+            </button>
+
+            <a
+              href="#academy-hub"
+              class="magnetic-btn px-6 py-3.5 rounded-2xl brass-glass hover:border-antiqueBrass font-bold text-sm flex items-center gap-2.5 transition"
+            >
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-academyMagenta"></i>
+              Headmasters Academy
+            </a>
+
+            <a
+              href="#franchise-hub"
+              class="px-4 py-3.5 rounded-2xl text-xs font-bold uppercase tracking-wider text-botanicalEmerald dark:text-antiqueBrass hover:underline flex items-center gap-1.5"
+            >
+              <span>Franchise With Us</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- 4 Verified Pan-India Scale Metrics from headmasters.in -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-antiqueBrass/30">
+            <div class="brass-glass holo-foil spring-press rounded-2xl p-3.5">
+              <p class="font-editorial text-xl sm:text-2xl font-extrabold text-cognacWalnut dark:text-antiqueBrass">23+ Yrs</p>
+              <p class="text-[11px] uppercase tracking-wider text-espressoUmber/75 dark:text-champagneSand/80 font-semibold mt-0.5">Experience (2002)</p>
+            </div>
+            <div class="brass-glass holo-foil spring-press rounded-2xl p-3.5">
+              <p class="font-editorial text-xl sm:text-2xl font-extrabold text-botanicalEmerald dark:text-antiqueBrass">15 Lakhs+</p>
+              <p class="text-[11px] uppercase tracking-wider text-espressoUmber/75 dark:text-champagneSand/80 font-semibold mt-0.5">Satisfied Clients</p>
+            </div>
+            <div class="brass-glass holo-foil spring-press rounded-2xl p-3.5">
+              <p class="font-editorial text-xl sm:text-2xl font-extrabold text-cognacWalnut dark:text-antiqueBrass">40+ Salons</p>
+              <p class="text-[11px] uppercase tracking-wider text-espressoUmber/75 dark:text-champagneSand/80 font-semibold mt-0.5">Successfully Running</p>
+            </div>
+            <div class="brass-glass holo-foil spring-press rounded-2xl p-3.5">
+              <p class="font-editorial text-xl sm:text-2xl font-extrabold text-academyMagenta">2,000+</p>
+              <p class="text-[11px] uppercase tracking-wider text-espressoUmber/75 dark:text-champagneSand/80 font-semibold mt-0.5">Well-Trained Staff</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC EDITORIAL MARQUEE RIBBON -->
+    <div aria-hidden="true" class="marquee-wrap border-y border-antiqueBrass/35 bg-espressoUmber text-champagneSand py-3.5 overflow-hidden select-none">
+      <div class="marquee-track flex items-center gap-8 text-xs font-editorial tracking-[0.22em] uppercase">
+        <span class="flex items-center gap-3"><span class="text-antiqueBrass">✦</span> Asia's Most Awarded Premium Salon Chain</span>
+        <span class="flex items-center gap-3"><span class="text-academyMagenta">✦</span> Hair • Makeup • Skin • Nails • Aesthetics</span>
+        <span class="flex items-center gap-3"><span class="text-antiqueBrass">✦</span> 40+ Salons Across 27+ Indian Cities</span>
+        <span class="flex items-center gap-3"><span class="text-champagneSand">✦</span> 15+ International Standard Beauty Academies (UK • India • Canada)</span>
+        <span class="flex items-center gap-3"><span class="text-antiqueBrass">✦</span> Vision 2027: Opening 100+ Top-Class Premium Salons Across India</span>
+        <!-- Seamless Loop -->
+        <span class="flex items-center gap-3"><span class="text-antiqueBrass">✦</span> Asia's Most Awarded Premium Salon Chain</span>
+        <span class="flex items-center gap-3"><span class="text-academyMagenta">✦</span> Hair • Makeup • Skin • Nails • Aesthetics</span>
+        <span class="flex items-center gap-3"><span class="text-antiqueBrass">✦</span> 40+ Salons Across 27+ Indian Cities</span>
+        <span class="flex items-center gap-3"><span class="text-champagneSand">✦</span> 15+ International Standard Beauty Academies (UK • India • Canada)</span>
+        <span class="flex items-center gap-3"><span class="text-antiqueBrass">✦</span> Vision 2027: Opening 100+ Top-Class Premium Salons Across India</span>
+      </div>
+    </div>
+
+    <!-- SECTION 2: OUR STORY & DIRECTOR'S VISION NOTE (Extracted from headmasters.in/about-us/) -->
+    <section id="our-story" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left 6 cols: Our Story Since 2002 -->
+        <div class="lg:col-span-6 space-y-6 reveal-up">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-cognacWalnut dark:text-antiqueBrass">
+            Our Story • Brand Journey Since 2002
+          </span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold leading-tight">
+            One-Stop Destination for Premium Hair, Makeup, Skin, Nail &amp; Aesthetics Services
+          </h2>
+          <p class="text-sm sm:text-base text-espressoUmber/85 dark:text-champagneSand/90 leading-relaxed">
+            Started in the year <strong>2002</strong> in <em>"The City Beautiful" Chandigarh</em> with the main motive to provide top-notch services to clients of all walks of life, Headmasters has grown into <strong>Asia's Most Awarded Premium Salon Chain</strong>.
+          </p>
+          <p class="text-sm sm:text-base text-espressoUmber/85 dark:text-champagneSand/90 leading-relaxed">
+            With over <strong>23+ years of experience</strong>, <strong>15 lakhs+ satisfied clients</strong>, <strong>40+ successfully running salons</strong>, <strong>15+ international standard beauty academies</strong>, and <strong>2,000+ well-trained staff</strong>, Headmasters bridges luxury hospitality with real-time skill education.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#services-offered" class="shimmer-cta spring-press px-5 py-3 rounded-xl bg-botanicalEmerald text-warmAlabaster font-bold text-xs uppercase tracking-wider shadow">
+              Know About Services
+            </a>
+            <a href="#franchise-hub" class="spring-press px-5 py-3 rounded-xl brass-glass border border-antiqueBrass/50 font-bold text-xs uppercase tracking-wider">
+              Know About Franchise
+            </a>
+          </div>
+        </div>
+
+        <!-- Right 6 cols: Director's Note & Vision 2027 Card -->
+        <div class="lg:col-span-6 reveal-up">
+          <div class="palette-border-beam shadow-2xl">
+            <div class="rounded-[1.4rem] bg-velvetUmber text-champagneSand p-6 sm:p-9 space-y-5">
+              <div class="flex items-center justify-between gap-3">
+                <span class="px-3 py-1 rounded-full bg-cognacWalnut/30 border border-antiqueBrass/50 text-antiqueBrass text-xs font-bold uppercase tracking-widest">
+                  Director's Note • Vision 2027
+                </span>
+                <i data-lucide="quote" class="w-6 h-6 text-antiqueBrass/60"></i>
+              </div>
+
+              <blockquote class="font-accentSerif text-lg sm:text-xl italic text-warmAlabaster leading-relaxed">
+                “I always believed that great things grow with passion, not just plans. Headmasters was founded in 2002 with a vision to redefine the beauty industry. In February 2020, I took over the brand with a dream to build something bigger, better, and truly premium. What started as a single salon franchise in Jalandhar has now turned into a growing chain of over 40 premium salons and 15 beauty academies across India.”
+              </blockquote>
+
+              <p class="text-xs sm:text-sm text-champagneSand/85 leading-relaxed">
+                “Coming from Patiala, I've always believed that people deserve more than just a hair or beauty service—they deserve an experience. Our vision is to open <strong>100+ top-class premium salons across India by 2027</strong>, nurturing fresh talent through our practical-based training ecosystem and building confidence, careers, and community.”
+              </p>
+
+              <div class="pt-3 border-t border-antiqueBrass/25 flex items-center justify-between text-xs">
+                <span class="font-editorial font-bold text-antiqueBrass">Headmasters Leadership</span>
+                <span class="text-academyMagenta font-bold">Jalandhar • Patiala • Chandigarh • Pan-India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: OUR GLIMPSE — 7-ZONE ARCHITECTURAL INTERIOR WALKTHROUGH -->
+    <section id="our-glimpse" class="py-20 lg:py-28 bg-softSand/70 dark:bg-velvetUmber/75 border-y border-antiqueBrass/25">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal-up">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-cognacWalnut dark:text-antiqueBrass">
+              Images • Our Glimpse
+            </span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-2">
+              Inside Headmasters Luxury Interiors
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-espressoUmber/80 dark:text-champagneSand/85 max-w-xl">
+            Every Headmasters salon is designed as an architectural sanctuary—combining cognac-walnut slats, botanical emerald velvet seating, fluted alabaster concierge desks, crystal chandeliers, and clinical aesthetics suites. Select any space pin to inspect.
+          </p>
+        </div>
+
+        <!-- EdgeBlurCarousel: Curved-Lens Drag/Swipe Interior Gallery -->
+        <div class="mb-12 reveal-up" aria-label="Headmasters Interior Showcase Carousel">
+          <div
+            id="headmastersEdgeCarousel"
+            tabindex="0"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Headmasters Salon & Academy Interior Gallery"
+            class="relative w-full mx-auto overflow-hidden select-none rounded-3xl border border-antiqueBrass/45 shadow-2xl bg-espressoUmber/20 dark:bg-velvetUmber/70 focus:outline-none focus:ring-2 focus:ring-antiqueBrass"
+            style="height: clamp(320px, 44vw, 460px); --autoplay-ms: 3200ms;"
+          >
+            <!-- Curved Top & Bottom Optical Lens Masks -->
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[100%] z-20 transition-colors duration-300 bg-softSand dark:bg-velvetUmber"
+              style="top: -68px; width: 138%; height: 108px;"
+            ></div>
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[100%] z-20 transition-colors duration-300 bg-softSand dark:bg-velvetUmber"
+              style="bottom: -68px; width: 138%; height: 108px;"
+            ></div>
+
+            <!-- Interactive Draggable Track -->
+            <div id="hmCarouselViewport" class="relative w-full h-full flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y">
+              <div id="hmCarouselTrack" class="relative w-full h-full flex items-center justify-center"></div>
+            </div>
+
+            <!-- Left / Right Navigation Controls -->
+            <button
+              type="button"
+              id="hmCarouselPrev"
+              aria-label="Previous interior photo"
+              class="spring-press absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full brass-glass border border-antiqueBrass/60 text-espressoUmber dark:text-antiqueBrass flex items-center justify-center shadow-xl hover:border-antiqueBrass"
+            >
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button
+              type="button"
+              id="hmCarouselNext"
+              aria-label="Next interior photo"
+              class="spring-press absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full brass-glass border border-antiqueBrass/60 text-espressoUmber dark:text-antiqueBrass flex items-center justify-center shadow-xl hover:border-antiqueBrass"
+            >
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <!-- Active Slide Caption, Zone Action & Progress Dots -->
+          <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-4 px-2">
+            <div id="hmCarouselCaptionWrap" class="caption-morph text-center sm:text-left">
+              <span id="hmCarouselTag" class="text-[11px] font-bold uppercase tracking-[0.2em] text-cognacWalnut dark:text-antiqueBrass block">
+                Zone 01 • Signature Reception
+              </span>
+              <h3 id="hmCarouselTitle" class="font-editorial text-lg sm:text-xl font-bold mt-0.5">
+                Cognac Walnut Slats, 3D Brass Letters &amp; Emerald Velvet
+              </h3>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                id="hmCarouselInspectBtn"
+                class="spring-press px-3.5 py-2 rounded-xl brass-glass border border-antiqueBrass/50 text-xs font-bold text-cognacWalnut dark:text-antiqueBrass hover:border-antiqueBrass"
+              >
+                Inspect Space Specs
+              </button>
+              <div id="hmCarouselDots" class="flex items-center gap-1.5" role="tablist" aria-label="Choose interior slide"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <!-- Left Column (5 cols) -->
+          <div class="md:col-span-5 space-y-6 reveal-up" data-parallax-col="slow">
+            <!-- Zone 01: Walnut & Emerald Reception -->
+            <div class="tilt-card holo-foil group relative rounded-3xl overflow-hidden border border-antiqueBrass/55 shadow-xl bg-espressoUmber">
+              <img
+                src="Screenshot 2026-12-15 215506.jpg"
+                alt="Headmasters reception desk with cognac walnut vertical slats, 3D metallic letters, and emerald velvet sofa"
+                onerror="handleRealPhotoFallback(this, 'Screenshot 2026-12-15 215831.jpg', 'Walnut & Emerald Reception')"
+                class="w-full h-[320px] object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-deepUmber/90 via-deepUmber/20 to-transparent"></div>
+              <button
+                type="button"
+                onclick="inspectInteriorZone(0)"
+                class="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-antiqueBrass text-deepUmber font-bold text-xs shadow-lg flex items-center gap-1.5 hover:scale-105 transition"
+              >
+                <span class="w-2 h-2 rounded-full bg-deepUmber animate-ping"></span>
+                Inspect Lounge
+              </button>
+              <div class="absolute bottom-4 left-4 right-4 text-warmAlabaster">
+                <span class="text-[11px] uppercase tracking-widest text-antiqueBrass font-bold">Zone 01 • Signature Reception</span>
+                <h3 class="font-editorial text-lg font-bold">Cognac Walnut Slats, 3D Brass Letters &amp; Emerald Velvet</h3>
+              </div>
+            </div>
+
+            <!-- Zone 02: Fluted Chandelier Lobby -->
+            <div class="tilt-card holo-foil group relative rounded-3xl overflow-hidden border border-antiqueBrass/55 shadow-xl bg-espressoUmber">
+              <img
+                src="Screenshot 2026-12-15 215831.jpg"
+                alt="Fluted cream reception counter with mirror brass trim, crystal chandelier and gold HEADMASTERS wall lettering"
+                onerror="handleRealPhotoFallback(this, 'Screenshot 2026-12-15 215506.jpg', 'Fluted Concierge Lobby')"
+                class="w-full h-[265px] object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-deepUmber/90 via-deepUmber/20 to-transparent"></div>
+              <button
+                type="button"
+                onclick="inspectInteriorZone(1)"
+                class="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-espressoUmber/90 text-antiqueBrass border border-antiqueBrass/60 font-bold text-xs shadow-lg hover:scale-105 transition"
+              >
+                Inspect Atrium
+              </button>
+              <div class="absolute bottom-4 left-4 right-4 text-warmAlabaster">
+                <span class="text-[11px] uppercase tracking-widest text-antiqueBrass font-bold">Zone 02 • Chandelier Atrium</span>
+                <h3 class="font-editorial text-base font-bold">Fluted Alabaster Desk &amp; Crystal Chandelier Lobby</h3>
+              </div>
+            </div>
+
+            <!-- Zone 03: Men's Grooming Wing -->
+            <div class="tilt-card holo-foil group relative rounded-3xl overflow-hidden border border-antiqueBrass/55 shadow-xl bg-espressoUmber">
+              <img
+                src="Screenshot 2026-12-15 215842.jpg"
+                alt="Hydraulic grooming chairs around a double-sided gold oval mirror under a floating gold-lit ceiling canopy"
+                onerror="handleRealPhotoFallback(this, 'Screenshot 2026-12-15 220046.jpg', 'Grooming Island')"
+                class="w-full h-[265px] object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-deepUmber/90 via-deepUmber/20 to-transparent"></div>
+              <button
+                type="button"
+                onclick="inspectInteriorZone(2)"
+                class="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-botanicalEmerald text-warmAlabaster font-bold text-xs shadow-lg hover:scale-105 transition"
+              >
+                Inspect Grooming Wing
+              </button>
+              <div class="absolute bottom-4 left-4 right-4 text-warmAlabaster">
+                <span class="text-[11px] uppercase tracking-widest text-antiqueBrass font-bold">Zone 03 • Men's Grooming &amp; Styling</span>
+                <h3 class="font-editorial text-base font-bold">Hydraulic Grooming Chairs &amp; Gold Floating Canopy</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Staggered Column (7 cols) -->
+          <div class="md:col-span-7 space-y-6 reveal-up" data-parallax-col="fast">
+            <!-- Zone 04: Gold Capsule Mirror Arches -->
+            <div class="tilt-card holo-foil group relative rounded-3xl overflow-hidden border border-antiqueBrass/55 shadow-xl bg-espressoUmber">
+              <img
+                src="Screenshot 2026-12-15 215737.jpg"
+                alt="Four tall gold-and-LED capsule arches with olive-sage tufted styling chairs and Schwarzkopf and L'Oreal Professionnel displays"
+                onerror="handleRealPhotoFallback(this, 'Screenshot 2026-12-15 220046.jpg', 'Couture Hair Floor')"
+                class="w-full h-[340px] object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-deepUmber/90 via-deepUmber/15 to-transparent"></div>
+              <button
+                type="button"
+                onclick="inspectInteriorZone(3)"
+                class="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-antiqueBrass text-deepUmber font-bold text-xs shadow-lg hover:scale-105 transition"
+              >
+                Inspect Capsule Arches
+              </button>
+              <div class="absolute bottom-4 left-4 right-4 text-warmAlabaster">
+                <span class="text-[11px] uppercase tracking-widest text-antiqueBrass font-bold">Zone 04 • Couture Hair Gallery</span>
+                <h3 class="font-editorial text-lg sm:text-xl font-bold">Illuminated Gold Capsule Mirrors &amp; International Brand Bar</h3>
+              </div>
+            </div>
+
+            <!-- Two Side-by-Side Galleries -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <!-- Zone 05: pH Laboratories Corridor -->
+              <div class="tilt-card holo-foil group relative rounded-3xl overflow-hidden border border-antiqueBrass/55 shadow-xl bg-espressoUmber">
+                <img
+                  src="Screenshot 2026-12-15 220028.jpg"
+                  alt="Symmetrical hair wash and styling gallery with glossy black marble aisle and pH Laboratories backwash bar"
+                  onerror="handleRealPhotoFallback(this, 'Screenshot 2026-12-15 215737.jpg', 'pH Laboratories Wash Gallery')"
+                  class="w-full h-[270px] object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-deepUmber/90 via-deepUmber/20 to-transparent"></div>
+                <button
+                  type="button"
+                  onclick="inspectInteriorZone(4)"
+                  class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-espressoUmber/90 text-antiqueBrass border border-antiqueBrass/50 font-bold text-[11px] hover:scale-105 transition"
+                >
+                  Inspect Wash Bar
+                </button>
+                <div class="absolute bottom-4 left-4 right-4 text-warmAlabaster">
+                  <span class="text-[10px] uppercase tracking-widest text-antiqueBrass font-bold">Zone 05 • Hair Spa &amp; Color</span>
+                  <h3 class="font-editorial text-base font-bold">Marble Aisle &amp; pH Laboratories Bar</h3>
+                </div>
+              </div>
+
+              <!-- Zone 06: Crystal Chandelier Island -->
+              <div class="tilt-card holo-foil group relative rounded-3xl overflow-hidden border border-antiqueBrass/55 shadow-xl bg-espressoUmber">
+                <img
+                  src="Screenshot 2026-12-15 220046.jpg"
+                  alt="Grand crystal chandelier salon floor with brass circular LED ring mirrors, tufted chairs and Schwarzkopf backbar"
+                  onerror="handleRealPhotoFallback(this, 'Screenshot 2026-12-15 215737.jpg', 'Chandelier Ring-Mirror Island')"
+                  class="w-full h-[270px] object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-deepUmber/90 via-deepUmber/20 to-transparent"></div>
+                <button
+                  type="button"
+                  onclick="inspectInteriorZone(5)"
+                  class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-espressoUmber/90 text-antiqueBrass border border-antiqueBrass/50 font-bold text-[11px] hover:scale-105 transition"
+                >
+                  Inspect Grand Floor
+                </button>
+                <div class="absolute bottom-4 left-4 right-4 text-warmAlabaster">
+                  <span class="text-[10px] uppercase tracking-widest text-antiqueBrass font-bold">Zone 06 • Grand Styling Island</span>
+                  <h3 class="font-editorial text-base font-bold">Crystal Chandeliers &amp; Brass Halo Mirrors</h3>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zone 07: Clinical Skin & Medi-Aesthetics Suite -->
+            <div class="tilt-card holo-foil group relative rounded-3xl overflow-hidden border border-antiqueBrass/55 shadow-xl bg-espressoUmber">
+              <img
+                src="Screenshot 2026-12-15 215519.jpg"
+                alt="Clinical skin and medi-aesthetics treatment room with three white-draped facial beds, steamers, and uniformed estheticians"
+                onerror="handleRealPhotoFallback(this, 'Screenshot 2026-12-15 215546.jpg', 'Clinical Skin & Aesthetics Suite')"
+                class="w-full h-[235px] object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-deepUmber/90 via-deepUmber/25 to-transparent"></div>
+              <button
+                type="button"
+                onclick="inspectInteriorZone(6)"
+                class="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-academyMagenta text-white font-bold text-xs shadow-lg hover:scale-105 transition"
+              >
+                Inspect Skin Clinic
+              </button>
+              <div class="absolute bottom-4 left-4 right-4 text-warmAlabaster">
+                <span class="text-[11px] uppercase tracking-widest text-academyMagenta font-bold">Zone 07 • European Hygiene Standards</span>
+                <h3 class="font-editorial text-base sm:text-lg font-bold">Derma-Certified Medi-Aesthetics &amp; Clinical Facial Suite</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Space Guide Bar -->
+        <div id="zone-spec-drawer" class="mt-8 brass-glass fluted-ribs spotlight-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-antiqueBrass/50">
+          <div class="space-y-1.5 max-w-3xl">
+            <div class="flex items-center gap-2">
+              <span id="zone-spec-tag" class="px-2.5 py-0.5 rounded-full bg-cognacWalnut/20 text-cognacWalnut dark:text-antiqueBrass text-[11px] font-bold uppercase tracking-wider">
+                Zone 01 • Signature Reception
+              </span>
+              <span class="text-xs text-espressoUmber/65 dark:text-champagneSand/75">Architectural Space Guide</span>
+            </div>
+            <h3 id="zone-spec-title" class="font-editorial text-xl sm:text-2xl font-bold">
+              Cognac Walnut Slats, 3D Brass Letters &amp; Emerald Velvet
+            </h3>
+            <p id="zone-spec-desc" class="text-sm text-espressoUmber/85 dark:text-champagneSand/90 leading-relaxed">
+              Guests arrive in an intimate hospitality lounge anchored by vertical cognac-walnut slats, illuminated 3D metallic HEADMASTERS lettering, deep botanical emerald tufted velvet sofas, geometric marble flooring, and complimentary refreshments.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 shrink-0">
+            <button type="button" onclick="inspectInteriorZone(0)" class="spring-press px-2.5 py-1.5 rounded-xl text-xs font-bold brass-glass hover:border-antiqueBrass">01</button>
+            <button type="button" onclick="inspectInteriorZone(1)" class="spring-press px-2.5 py-1.5 rounded-xl text-xs font-bold brass-glass hover:border-antiqueBrass">02</button>
+            <button type="button" onclick="inspectInteriorZone(2)" class="spring-press px-2.5 py-1.5 rounded-xl text-xs font-bold brass-glass hover:border-antiqueBrass">03</button>
+            <button type="button" onclick="inspectInteriorZone(3)" class="spring-press px-2.5 py-1.5 rounded-xl text-xs font-bold brass-glass hover:border-antiqueBrass">04</button>
+            <button type="button" onclick="inspectInteriorZone(4)" class="spring-press px-2.5 py-1.5 rounded-xl text-xs font-bold brass-glass hover:border-antiqueBrass">05</button>
+            <button type="button" onclick="inspectInteriorZone(5)" class="spring-press px-2.5 py-1.5 rounded-xl text-xs font-bold brass-glass hover:border-antiqueBrass">06</button>
+            <button type="button" onclick="inspectInteriorZone(6)" class="spring-press px-2.5 py-1.5 rounded-xl text-xs font-bold brass-glass hover:border-antiqueBrass">07</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SERVICES WE OFFER (HAIR | MAKEUP | SKIN | NAILS | AESTHETICS) + PREMIUM COLLABORATIONS -->
+    <section id="services-offered" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal-up">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-cognacWalnut dark:text-antiqueBrass">
+              Services We Offer • One-Stop Luxury Destination
+            </span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-2">
+              Hair • Makeup • Skin • Nails • Aesthetics
+            </h2>
+          </div>
+
+          <!-- 5-Category Service Filter Tabs -->
+          <div class="flex flex-wrap gap-1.5 p-1.5 rounded-2xl brass-glass border border-antiqueBrass/45" id="service-cat-tabs">
+            <button type="button" onclick="setServiceCategory('ALL')" data-scat="ALL" class="srv-tab spring-press px-3.5 py-2 rounded-xl text-xs font-bold bg-cognacWalnut text-warmAlabaster dark:bg-antiqueBrass dark:text-deepUmber shadow">All Services</button>
+            <button type="button" onclick="setServiceCategory('HAIR')" data-scat="HAIR" class="srv-tab spring-press px-3.5 py-2 rounded-xl text-xs font-bold">Hair</button>
+            <button type="button" onclick="setServiceCategory('MAKEUP')" data-scat="MAKEUP" class="srv-tab spring-press px-3.5 py-2 rounded-xl text-xs font-bold">Makeup</button>
+            <button type="button" onclick="setServiceCategory('SKIN')" data-scat="SKIN" class="srv-tab spring-press px-3.5 py-2 rounded-xl text-xs font-bold">Skin</button>
+            <button type="button" onclick="setServiceCategory('NAILS')" data-scat="NAILS" class="srv-tab spring-press px-3.5 py-2 rounded-xl text-xs font-bold">Nails</button>
+            <button type="button" onclick="setServiceCategory('AESTHETICS')" data-scat="AESTHETICS" class="srv-tab spring-press px-3.5 py-2 rounded-xl text-xs font-bold">Aesthetics</button>
+          </div>
+        </div>
+
+        <!-- Services Grid -->
+        <div id="services-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-up"></div>
+
+        <!-- Premium Brand Collaborations Strip (From headmasters.in) -->
+        <div class="brass-glass rounded-3xl p-6 border border-antiqueBrass/40 reveal-up">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-botanicalEmerald dark:text-antiqueBrass">
+                Brands • Premium Collaborations
+              </span>
+              <h3 class="font-editorial text-lg font-bold">100% Genuine International Professional Formulations</h3>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs font-editorial font-bold">
+              <span class="px-3.5 py-2 rounded-xl bg-espressoUmber text-champagneSand border border-antiqueBrass/40">Schwarzkopf Professional</span>
+              <span class="px-3.5 py-2 rounded-xl bg-espressoUmber text-champagneSand border border-antiqueBrass/40">L'Oréal Professionnel</span>
+              <span class="px-3.5 py-2 rounded-xl bg-espressoUmber text-champagneSand border border-antiqueBrass/40">pH Laboratories</span>
+              <span class="px-3.5 py-2 rounded-xl bg-espressoUmber text-champagneSand border border-antiqueBrass/40">MAC • Huda • Kryolan</span>
+              <span class="px-3.5 py-2 rounded-xl bg-espressoUmber text-champagneSand border border-antiqueBrass/40">Dermalogica • O3+</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIP Bridal & Couture Vanity Suite Spotlight (Photo 220035) -->
+        <div class="palette-border-beam shadow-2xl reveal-up">
+          <div class="rounded-[1.4rem] bg-velvetUmber text-champagneSand p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl overflow-hidden border border-antiqueBrass/60 shadow-xl relative">
+                <img
+                  src="Screenshot 2026-12-15 220035.jpg"
+                  alt="Private bridal and VIP makeup suite with arched gold LED vanity mirrors, mauve velvet chairs, and crystal chandelier"
+                  onerror="handleRealPhotoFallback(this, 'Screenshot 2026-12-15 220046.jpg', 'VIP Bridal Vanity Suite')"
+                  class="w-full h-[330px] sm:h-[370px] object-cover"
+                />
+                <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espressoUmber/90 border border-antiqueBrass/60 text-antiqueBrass text-xs font-bold">
+                  10,000+ Bridal Makeovers
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-5">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-academyMagenta">
+                  Couture Bridal &amp; Pre-Bridal Studio
+                </span>
+                <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-warmAlabaster mt-1">
+                  Customize Your Bridal Vanity Rituals
+                </h3>
+              </div>
+
+              <div id="bridal-rituals-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+              <div class="pt-3 border-t border-antiqueBrass/25 flex flex-wrap items-center justify-between gap-4">
+                <span id="bridal-selected-count" class="text-xs font-bold text-antiqueBrass">4 of 4 Bridal Rituals Selected</span>
+                <button
+                  type="button"
+                  onclick="openBookingPreset('salon', 'Patiala — Bhupindra Rd Flagship', 'Signature Bridal HD & Airbrush Makeup')"
+                  class="shimmer-cta magnetic-btn px-5 py-3 rounded-xl bg-gradient-to-r from-antiqueBrass to-cognacWalnut text-deepUmber font-extrabold text-xs shadow-lg"
+                >
+                  Book Bridal Consultation
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: HEADMASTERS ACADEMY & CERTIFICATE TRACKER (headmasters.in/academy/) -->
+    <section id="academy-hub" class="py-20 lg:py-28 bg-softSand/75 dark:bg-velvetUmber/75 border-y border-antiqueBrass/25">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal-up">
+          <!-- Left 6 cols: Academy Overview & Courses -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-academyMagenta/15 text-academyMagenta text-xs font-bold uppercase tracking-widest">
+              <span>Our Academy • 15+ Beauty Academies Across India</span>
+            </div>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold leading-tight">
+              Shaping the Future of the Beauty Industry (`UK • INDIA • CANADA`)
+            </h2>
+            <p class="text-sm sm:text-base text-espressoUmber/85 dark:text-champagneSand/90 leading-relaxed">
+              At Headmasters Academy, we bridge the gap between education and careers. With <strong>23+ years of experience</strong> and <strong>15+ international standard beauty academies</strong>, students receive practical-based training, <strong>0% Interest Easy EMI</strong>, and <strong>free real-time salon internships</strong> inside running Headmasters salons.
+            </p>
+
+            <!-- 5 Verified Academy Diplomas -->
+            <div class="space-y-2.5 text-xs">
+              <div class="brass-glass p-3.5 rounded-2xl border border-antiqueBrass/40 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-editorial font-bold text-sm">Professional Diploma in Cosmetology</p>
+                  <p class="text-espressoUmber/75 dark:text-champagneSand/80">Hair + Skin + Makeup + Nails + Free Salon Internship</p>
+                </div>
+                <button type="button" onclick="openBookingPreset('academy', 'Patiala — Bhupindra Rd Flagship', 'Professional Diploma in Cosmetology (0% EMI)')" class="px-3 py-1.5 rounded-xl bg-academyMagenta text-white font-bold shrink-0">Enquire</button>
+              </div>
+              <div class="brass-glass p-3.5 rounded-2xl border border-antiqueBrass/40 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-editorial font-bold text-sm">Bridal, HD &amp; Airbrush Makeup Artistry</p>
+                  <p class="text-espressoUmber/75 dark:text-champagneSand/80">Basic, Pro, Diploma &amp; Masters • Portfolio Shoot Included</p>
+                </div>
+                <button type="button" onclick="openBookingPreset('academy', 'Patiala — Bhupindra Rd Flagship', 'Masters / Diploma in Bridal & HD Makeup')" class="px-3 py-1.5 rounded-xl bg-academyMagenta text-white font-bold shrink-0">Enquire</button>
+              </div>
+              <div class="brass-glass p-3.5 rounded-2xl border border-antiqueBrass/40 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-editorial font-bold text-sm">International Hairdressing, Skin Aesthetics &amp; Nail Art</p>
+                  <p class="text-espressoUmber/75 dark:text-champagneSand/80">Global Salon Placement Pathways (India, UK &amp; Canada)</p>
+                </div>
+                <button type="button" onclick="openBookingPreset('academy', 'Patiala — Bhupindra Rd Flagship', 'International Hairdressing & Barbering Course')" class="px-3 py-1.5 rounded-xl bg-academyMagenta text-white font-bold shrink-0">Enquire</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 6 cols: Live Academy Classroom Photo + Certificate Tracker -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="tilt-card holo-foil rounded-3xl overflow-hidden border border-antiqueBrass/60 shadow-xl relative bg-espressoUmber">
+              <img
+                src="Screenshot 2026-12-15 215546.jpg"
+                alt="Live classroom session at Headmasters Academy with uniformed students and educator"
+                onerror="handleRealPhotoFallback(this, 'Screenshot 2026-12-15 215506.jpg', 'Headmasters Academy Classroom')"
+                class="w-full h-[260px] object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-deepUmber/90 via-deepUmber/20 to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 text-warmAlabaster">
+                <span class="text-[10px] uppercase tracking-widest text-academyMagenta font-bold">60,000+ Students Trained</span>
+                <p class="font-editorial text-base font-bold">Practical Classroom Theory + Live Salon Floor Mentorship</p>
+              </div>
+            </div>
+
+            <!-- Official Certificate Tracker Widget (headmasters.in/academy/certificate-tracker/) -->
+            <div class="brass-glass fluted-ribs rounded-3xl p-6 border border-antiqueBrass/55 space-y-4 shadow-xl">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-cognacWalnut dark:text-antiqueBrass">Certificate Tracker</span>
+                <span class="text-[11px] font-mono text-botanicalEmerald dark:text-antiqueBrass">Track Certificate</span>
+              </div>
+              <p class="text-xs text-espressoUmber/80 dark:text-champagneSand/85">
+                Verify graduate credentials for employers worldwide. Test sample ID <button type="button" onclick="fillSampleCert('HM-2024-PTL-884')" class="font-mono font-bold underline text-cognacWalnut dark:text-antiqueBrass">HM-2024-PTL-884</button> or <button type="button" onclick="fillSampleCert('HM-2024-CHD-419')" class="font-mono font-bold underline text-cognacWalnut dark:text-antiqueBrass">HM-2024-CHD-419</button>:
+              </p>
+              <form onsubmit="verifyAcademyCertificate(event)" class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="cert-id-input"
+                  type="text"
+                  value="HM-2024-PTL-884"
+                  placeholder="Enter Certificate Roll / ID"
+                  class="flex-1 px-4 py-2.5 rounded-xl bg-warmAlabaster/90 dark:bg-deepUmber/90 border border-antiqueBrass/45 text-xs font-mono uppercase focus:outline-none focus:border-antiqueBrass"
+                />
+                <button
+                  type="submit"
+                  class="shimmer-cta spring-press px-5 py-2.5 rounded-xl bg-gradient-to-r from-antiqueBrass to-cognacWalnut text-deepUmber font-extrabold text-xs uppercase tracking-wider"
+                >
+                  Track Certificate
+                </button>
+              </form>
+              <div id="cert-result-card" class="p-3.5 rounded-2xl border border-botanicalEmerald/50 bg-botanicalEmerald/15 dark:bg-botanicalEmerald/25 text-xs space-y-1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FRANCHISE WITH US (headmasters.in/franchise/ — SALON | STUDIO | ACADEMY) -->
+    <section id="franchise-hub" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-3xl reveal-up">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-botanicalEmerald dark:text-antiqueBrass">
+            Franchise With Us • Our Franchise Program
+          </span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-2">
+            Three Unique Franchise Formats — Salon, Studio &amp; Academy
+          </h2>
+          <p class="text-sm sm:text-base text-espressoUmber/85 dark:text-champagneSand/90 mt-3 leading-relaxed">
+            We are inviting passionate entrepreneurs and investors to become part of the Headmasters legacy. With a successful presence across India and <strong>18–24 months average ROI</strong>, Headmasters offers end-to-end architectural setup, staff recruitment &amp; training from our 15+ academies, and centralized marketing.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-up">
+          <!-- Format 1: Luxury Salon -->
+          <article class="brass-glass spotlight-card spring-press rounded-3xl p-6 sm:p-7 border border-antiqueBrass/50 flex flex-col justify-between gap-6">
+            <div class="space-y-3">
+              <span class="px-3 py-1 rounded-full bg-cognacWalnut/20 text-cognacWalnut dark:text-antiqueBrass text-[11px] font-bold uppercase tracking-wider">Format 01 • Flagship Tier</span>
+              <h3 class="font-editorial text-2xl font-bold">Luxury Salon</h3>
+              <p class="font-editorial text-xl font-extrabold text-cognacWalnut dark:text-antiqueBrass">₹80–90 Lakhs+</p>
+              <p class="text-xs font-bold text-botanicalEmerald dark:text-champagneSand">Area Required: 2,000 – 3,000 sq. ft.</p>
+              <p class="text-xs sm:text-sm text-espressoUmber/80 dark:text-champagneSand/85 leading-relaxed">
+                Full-scale luxury unisex salon featuring VIP bridal vanity suites, pH Laboratories backwash gallery, clinical aesthetics rooms, and full Headmasters staffing support.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="openBookingPreset('franchise', 'Mohali Corporate HQ (Sector 66A)', 'Luxury Salon Franchise (₹80–90L • 2000–3000 sq ft)')"
+              class="shimmer-cta w-full py-3 rounded-xl bg-gradient-to-r from-cognacWalnut to-espressoUmber dark:from-antiqueBrass dark:to-cognacWalnut text-warmAlabaster dark:text-deepUmber font-extrabold text-xs uppercase tracking-wider"
+            >
+              Request Luxury Salon Deck
+            </button>
+          </article>
+
+          <!-- Format 2: Studio Salon -->
+          <article class="brass-glass spotlight-card spring-press rounded-3xl p-6 sm:p-7 border-2 border-antiqueBrass flex flex-col justify-between gap-6 shadow-xl">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-botanicalEmerald/25 text-botanicalEmerald dark:text-antiqueBrass text-[11px] font-bold uppercase tracking-wider">Format 02 • High-Margin</span>
+                <span class="px-2 py-0.5 rounded-full bg-academyMagenta text-white text-[10px] font-bold">FAST ROI</span>
+              </div>
+              <h3 class="font-editorial text-2xl font-bold">Studio Salon</h3>
+              <p class="font-editorial text-xl font-extrabold text-cognacWalnut dark:text-antiqueBrass">₹65–75 Lakhs</p>
+              <p class="text-xs font-bold text-botanicalEmerald dark:text-champagneSand">Area Required: 1,200 – 1,500 sq. ft.</p>
+              <p class="text-xs sm:text-sm text-espressoUmber/80 dark:text-champagneSand/85 leading-relaxed">
+                Compact, rapid-breakeven boutique salon format engineered for prime high-street locations with 18–24 months average ROI and curated hair, skin &amp; nail menus.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="openBookingPreset('franchise', 'Mohali Corporate HQ (Sector 66A)', 'Studio Salon Franchise (₹65–75L • 1200–1500 sq ft)')"
+              class="shimmer-cta w-full py-3 rounded-xl bg-botanicalEmerald text-warmAlabaster font-extrabold text-xs uppercase tracking-wider"
+            >
+              Request Studio Salon Deck
+            </button>
+          </article>
+
+          <!-- Format 3: Beauty Academy -->
+          <article class="brass-glass spotlight-card spring-press rounded-3xl p-6 sm:p-7 border border-antiqueBrass/50 flex flex-col justify-between gap-6">
+            <div class="space-y-3">
+              <span class="px-3 py-1 rounded-full bg-academyMagenta/20 text-academyMagenta text-[11px] font-bold uppercase tracking-wider">Format 03 • Education</span>
+              <h3 class="font-editorial text-2xl font-bold">Beauty Academy</h3>
+              <p class="font-editorial text-xl font-extrabold text-academyMagenta">₹50–60 Lakhs</p>
+              <p class="text-xs font-bold text-botanicalEmerald dark:text-champagneSand">Area Required: 2,000 – 3,000 sq. ft.</p>
+              <p class="text-xs sm:text-sm text-espressoUmber/80 dark:text-champagneSand/85 leading-relaxed">
+                Dedicated Headmasters Beauty Academy campus offering UK • India • Canada career diplomas with centralized curriculum, certification &amp; admissions support.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="openBookingPreset('franchise', 'Mohali Corporate HQ (Sector 66A)', 'Beauty Academy Franchise (₹50–60L • 2000–3000 sq ft)')"
+              class="shimmer-cta w-full py-3 rounded-xl bg-academyMagenta text-white font-extrabold text-xs uppercase tracking-wider"
+            >
+              Request Academy Franchise Deck
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: OUR BRANCHES — WE ARE PRESENT (ALL 27+ CITIES) & STAY TUNED — OPENING SHORTLY -->
+    <section id="our-branches" class="py-20 lg:py-28 bg-softSand/75 dark:bg-velvetUmber/75 border-y border-antiqueBrass/25">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal-up">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-cognacWalnut dark:text-antiqueBrass">
+              Serving • We Are Present
+            </span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-2">
+              Our Branches Across India
+            </h2>
+          </div>
+
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-espressoUmber/55 dark:text-champagneSand/70"></i>
+            <input
+              id="branch-search-input"
+              type="text"
+              oninput="renderBranchDirectory()"
+              placeholder="Search Mohali, Patiala, Jalandhar, Gurugram..."
+              class="w-full sm:w-72 pl-10 pr-4 py-2.5 rounded-xl brass-glass border border-antiqueBrass/45 text-xs sm:text-sm focus:outline-none focus:border-antiqueBrass"
+            />
+          </div>
+        </div>
+
+        <!-- Complete City Pill Cloud from headmasters.in ("Our Branches") -->
+        <div class="brass-glass rounded-3xl p-5 border border-antiqueBrass/40 space-y-3 reveal-up">
+          <p class="text-[11px] font-bold uppercase tracking-widest text-botanicalEmerald dark:text-antiqueBrass">
+            All Active Headmasters Cities (Click Any City to Filter or Book):
+          </p>
+          <div id="all-cities-pills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Detailed Branch Cards Grid -->
+        <div id="branch-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal-up"></div>
+
+        <!-- "Stay Tuned — Opening Shortly" Strip from headmasters.in -->
+        <div class="brass-glass rounded-3xl p-6 border border-academyMagenta/45 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 reveal-up">
+          <div class="space-y-1.5">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-academyMagenta">
+              <span class="w-2 h-2 rounded-full bg-academyMagenta animate-ping"></span>
+              Stay Tuned • Opening Shortly (Vision 2027)
+            </span>
+            <p class="font-editorial text-base sm:text-lg font-bold">
+              Rajasthan • Maharashtra • Uttar Pradesh • Jharkhand • West Bengal • J &amp; K • Himachal Pradesh
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="openBookingPreset('franchise', 'Mohali Corporate HQ (Sector 66A)')"
+            class="spring-press shrink-0 px-5 py-3 rounded-xl bg-academyMagenta text-white text-xs font-extrabold uppercase tracking-wider shadow"
+          >
+            Bring Headmasters to Your State →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: TESTIMONIALS ("THEY SAID" — VERIFIED REVIEWS FROM headmasters.in) -->
+    <section id="testimonials-section" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-wrap items-end justify-between gap-4 reveal-up">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-cognacWalnut dark:text-antiqueBrass">
+              They Said • Testimonials
+            </span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-2">
+              Loved by 15 Lakhs+ Clients &amp; 60,000+ Students
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2.5 text-xs font-bold">
+            <a href="https://www.instagram.com/headmastersacademypatiala/?hl=en" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl brass-glass hover:border-antiqueBrass flex items-center gap-1.5">
+              <i data-lucide="instagram" class="w-4 h-4 text-academyMagenta"></i>
+              <span>Instagram</span>
+            </a>
+            <a href="https://www.facebook.com/headmastersacademypatiala/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl brass-glass hover:border-antiqueBrass flex items-center gap-1.5">
+              <i data-lucide="facebook" class="w-4 h-4 text-antiqueBrass"></i>
+              <span>Facebook</span>
+            </a>
+            <a href="https://jsdl.in/DT-99M6GXGS2AN" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl brass-glass hover:border-antiqueBrass flex items-center gap-1.5">
+              <i data-lucide="star" class="w-4 h-4 text-antiqueBrass"></i>
+              <span>Justdial</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 reveal-up">
+          <article class="brass-glass spotlight-card rounded-3xl p-5 border border-antiqueBrass/45 flex flex-col justify-between gap-4">
+            <p class="text-xs sm:text-sm text-espressoUmber/85 dark:text-champagneSand/90 leading-relaxed italic">
+              “I've been coming to Headmasters for a few years now, I recently got my hair colored for the first time, and I am very happy with the results. Their attention to detail, skill, and professionalism make every appointment such a smooth and satisfying experience. Highly recommend for hair color and all hair related services!”
+            </p>
+            <div class="pt-3 border-t border-antiqueBrass/25">
+              <p class="font-editorial font-bold text-sm text-cognacWalnut dark:text-antiqueBrass">Alisha Sharma</p>
+              <p class="text-[11px] font-semibold text-botanicalEmerald dark:text-champagneSand/75">● Hair Color</p>
+            </div>
+          </article>
+
+          <article class="brass-glass spotlight-card rounded-3xl p-5 border border-antiqueBrass/45 flex flex-col justify-between gap-4">
+            <p class="text-xs sm:text-sm text-espressoUmber/85 dark:text-champagneSand/90 leading-relaxed italic">
+              “This was one of the best facials and nail services I've ever had. The salon was really calm and relaxing, and the person doing my facial was super friendly and knew exactly what my skin needed. My face felt so soft, clean, and fresh afterward. I'll definitely recommend Headmasters and will be coming back ASAP.”
+            </p>
+            <div class="pt-3 border-t border-antiqueBrass/25">
+              <p class="font-editorial font-bold text-sm text-cognacWalnut dark:text-antiqueBrass">Vinita Rai</p>
+              <p class="text-[11px] font-semibold text-botanicalEmerald dark:text-champagneSand/75">● Skin Services</p>
+            </div>
+          </article>
+
+          <article class="brass-glass spotlight-card rounded-3xl p-5 border border-antiqueBrass/45 flex flex-col justify-between gap-4">
+            <p class="text-xs sm:text-sm text-espressoUmber/85 dark:text-champagneSand/90 leading-relaxed italic">
+              “I took my pre bridal and bridal services from Headmasters. It was a great experience. Thank you for helping me look the best version of myself. I received lots of compliments. Overall, I loved my look, thanks to Headmasters for making this happen.”
+            </p>
+            <div class="pt-3 border-t border-antiqueBrass/25">
+              <p class="font-editorial font-bold text-sm text-cognacWalnut dark:text-antiqueBrass">Rupinder Kaur</p>
+              <p class="text-[11px] font-semibold text-academyMagenta">● Bridal Makeup &amp; Pre Bridal Service</p>
+            </div>
+          </article>
+
+          <article class="brass-glass spotlight-card rounded-3xl p-5 border border-antiqueBrass/45 flex flex-col justify-between gap-4">
+            <p class="text-xs sm:text-sm text-espressoUmber/85 dark:text-champagneSand/90 leading-relaxed italic">
+              “After completing my IELTS, I visited Headmasters Academy Patiala where they guided me into the Hair Designing course and an internship at Headmasters Salon Patiala. Now in Canada for my higher studies, I walked into a salon—after seeing my skills and certificate, I got hired immediately.”
+            </p>
+            <div class="pt-3 border-t border-antiqueBrass/25">
+              <p class="font-editorial font-bold text-sm text-cognacWalnut dark:text-antiqueBrass">Dhruv</p>
+              <p class="text-[11px] font-semibold text-botanicalEmerald dark:text-champagneSand/75">● Academy Graduate • Hired in Canada</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: JOIN OUR TEAM (CAREERS AT HEADMASTERS — headmasters.in/join-our-team/) -->
+    <section id="careers-section" class="py-16 lg:py-24 bg-softSand/75 dark:bg-velvetUmber/75 border-t border-antiqueBrass/25">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="brass-glass fluted-ribs rounded-3xl p-6 sm:p-10 border border-antiqueBrass/50 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal-up">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-academyMagenta">
+              Join Our Team • Careers at Headmasters
+            </span>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold">
+              Build Your Beauty &amp; Management Career With 2,000+ Professionals
+            </h2>
+            <p class="text-xs sm:text-sm text-espressoUmber/85 dark:text-champagneSand/90 leading-relaxed">
+              As we expand from 40+ salons toward 100+ luxury destinations across India by 2027, we are actively hiring passionate artists, educators, and hospitality leaders across Punjab, Chandigarh Tricity, Haryana, Delhi-NCR, MP, Gujarat &amp; Chhattisgarh.
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs font-bold">
+              <span class="px-3 py-1.5 rounded-xl bg-cognacWalnut/15 text-cognacWalnut dark:text-antiqueBrass">Senior Hair Stylists &amp; Colorists</span>
+              <span class="px-3 py-1.5 rounded-xl bg-academyMagenta/15 text-academyMagenta">Bridal &amp; HD Makeup Artists</span>
+              <span class="px-3 py-1.5 rounded-xl bg-botanicalEmerald/20 text-botanicalEmerald dark:text-champagneSand">Skin Therapists &amp; Nail Techs</span>
+              <span class="px-3 py-1.5 rounded-xl bg-espressoUmber/15 dark:bg-espressoUmber text-espressoUmber dark:text-champagneSand">Academy Educators &amp; Salon Managers</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
+            <button
+              type="button"
+              onclick="openBookingPreset('career', 'Mohali Corporate HQ (Sector 66A)', 'Senior Hair Stylist / Makeup Artist / Educator Application')"
+              class="shimmer-cta spring-press w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-cognacWalnut to-espressoUmber dark:from-antiqueBrass dark:to-cognacWalnut text-warmAlabaster dark:text-deepUmber font-extrabold text-xs uppercase tracking-wider shadow-lg"
+            >
+              Apply to Join Our Team
+            </button>
+            <a
+              href="mailto:info@headmasters.in?subject=Career%20Application%20—%20Headmasters%20Salon%20%26%20Academy"
+              class="spring-press w-full py-3 px-5 rounded-2xl brass-glass border border-antiqueBrass/45 text-center font-bold text-xs"
+            >
+              Email Portfolio / CV: info@headmasters.in
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10: CONTACT US & UNIVERSAL ONLINE SCHEDULER (SALON • ACADEMY • FRANCHISE • CAREERS) -->
+    <section id="universal-scheduler" class="py-20 lg:py-28 border-t border-antiqueBrass/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-up">
+          <div>
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cognacWalnut/20 text-cognacWalnut dark:text-antiqueBrass text-xs font-bold uppercase tracking-widest mb-2">
+              <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+              Contact Info • Need to Get in Touch With the Team? We're All Ears.
+            </span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold">
+              Book Salon Service, Academy Course, Franchise or Career Call
+            </h2>
+            <p class="text-xs sm:text-sm text-espressoUmber/80 dark:text-champagneSand/85 mt-2">
+              Corporate Office: <strong>SCO 38–39, Sector 66 A, Mohali, Punjab 140308</strong> • Open <strong>Monday–Sunday, 10 AM – 8 PM</strong> • Central: <a href="tel:+919888514006" class="font-bold underline">+91 98885-14006</a> • Patiala Flagship: <a href="tel:+919915177772" class="font-bold underline">+91 99151 77772</a> • <a href="mailto:info@headmasters.in" class="font-bold underline">info@headmasters.in</a>
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 self-start">
+            <button
+              type="button"
+              id="sched-tab-new"
+              onclick="toggleBookingDrawerView('new')"
+              class="spring-press px-4 py-2.5 rounded-xl text-xs font-bold bg-cognacWalnut text-warmAlabaster dark:bg-antiqueBrass dark:text-deepUmber shadow"
+            >
+              New Request
+            </button>
+            <button
+              type="button"
+              id="sched-tab-saved"
+              onclick="toggleBookingDrawerView('saved')"
+              class="spring-press px-4 py-2.5 rounded-xl text-xs font-bold brass-glass border border-antiqueBrass/45 flex items-center gap-1.5"
+            >
+              <span>My Bookings</span>
+              <span id="my-bookings-badge" class="px-1.5 py-0.5 rounded-full bg-academyMagenta text-white text-[10px] font-extrabold">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4-STEP SCHEDULER CARD -->
+        <div id="booking-engine-card" class="palette-border-beam shadow-2xl">
+          <div class="rounded-[1.4rem] bg-warmAlabaster dark:bg-deepUmber p-5 sm:p-8 lg:p-10">
+            <ol class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 pb-6 mb-8 border-b border-antiqueBrass/30 text-xs">
+              <li id="bstep-pill-1" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-cognacWalnut/15 dark:bg-antiqueBrass/15 border border-antiqueBrass/60 font-bold">
+                <span class="w-6 h-6 rounded-full bg-cognacWalnut text-warmAlabaster dark:bg-antiqueBrass dark:text-deepUmber flex items-center justify-center text-[11px] font-extrabold shrink-0">1</span>
+                <span>City &amp; Purpose</span>
+              </li>
+              <li id="bstep-pill-2" class="flex items-center gap-2.5 p-2.5 rounded-xl opacity-55 font-semibold">
+                <span class="w-6 h-6 rounded-full border border-antiqueBrass/50 flex items-center justify-center text-[11px] font-bold shrink-0">2</span>
+                <span>Date &amp; Slot</span>
+              </li>
+              <li id="bstep-pill-3" class="flex items-center gap-2.5 p-2.5 rounded-xl opacity-55 font-semibold">
+                <span class="w-6 h-6 rounded-full border border-antiqueBrass/50 flex items-center justify-center text-[11px] font-bold shrink-0">3</span>
+                <span>Your Details</span>
+              </li>
+              <li id="bstep-pill-4" class="flex items-center gap-2.5 p-2.5 rounded-xl opacity-55 font-semibold">
+                <span class="w-6 h-6 rounded-full border border-antiqueBrass/50 flex items-center justify-center text-[11px] font-bold shrink-0">4</span>
+                <span>Confirmed</span>
+              </li>
+            </ol>
+
+            <!-- STEP 1 -->
+            <div id="booking-step-1" class="space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="booking-branch-select" class="block text-xs font-bold uppercase tracking-wider mb-1.5">
+                    1. Select Headmasters Branch / Office *
+                  </label>
+                  <select
+                    id="booking-branch-select"
+                    class="w-full px-4 py-3 rounded-xl brass-glass border border-antiqueBrass/45 text-xs sm:text-sm font-semibold focus:outline-none focus:border-antiqueBrass"
+                  >
+                    <option value="Patiala — Bhupindra Rd Flagship">Patiala — Bhupindra Rd Flagship (SCO-26-A)</option>
+                    <option value="Mohali — Sector 79 Flagship">Mohali — Sector 79 Flagship (SCO 24)</option>
+                    <option value="Mohali Corporate HQ (Sector 66A)">Mohali — Corporate HQ (SCO 38–39, Sector 66 A)</option>
+                    <option value="Chandigarh — Salon & Academy">Chandigarh — Salon &amp; Academy</option>
+                    <option value="Jalandhar — Model Town">Jalandhar — Model Town (SCO-579)</option>
+                    <option value="Amritsar — Salon & Academy">Amritsar — Salon &amp; Academy</option>
+                    <option value="Ludhiana — Luxury Salon & Academy">Ludhiana — Luxury Salon &amp; Academy</option>
+                    <option value="Gurugram — Golf Course Rd (DLF Phase 1)">Gurugram — Golf Course Rd (DLF Phase 1)</option>
+                    <option value="Panchkula — Sector 11">Panchkula — Sector 11</option>
+                    <option value="Bathinda — Civil Lines / 100 Feet Rd">Bathinda — Civil Lines / 100 Feet Rd</option>
+                    <option value="Khanna — GTB Market">Khanna — GTB Market</option>
+                    <option value="Sangrur — Nankiana Chowk">Sangrur — Nankiana Chowk</option>
+                    <option value="Barnala — Nanaksar Rd">Barnala — Nanaksar Rd</option>
+                    <option value="Faridkot / Batala / Pathankot / Gurdaspur">Faridkot / Batala / Pathankot / Gurdaspur</option>
+                    <option value="Malerkotla / Rajpura / Jagraon / Moga / Hoshiarpur">Malerkotla / Rajpura / Jagraon / Moga / Hoshiarpur</option>
+                    <option value="Muktsar / Phagwara">Sri Muktsar Sahib / Phagwara</option>
+                    <option value="Pehowa / Kurukshetra / Rohtak (Haryana)">Pehowa / Kurukshetra / Rohtak (Haryana)</option>
+                    <option value="Indore / Surat / Raipur / Patna / Srinagar">Indore / Surat / Raipur / Patna / Srinagar</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">
+                    2. Choose Track *
+                  </label>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                    <button type="button" onclick="setBookingTrack('salon')" id="btrack-salon" class="btrack-btn spring-press py-2.5 px-2 rounded-xl text-xs font-bold bg-cognacWalnut text-warmAlabaster dark:bg-antiqueBrass dark:text-deepUmber shadow">Salon</button>
+                    <button type="button" onclick="setBookingTrack('academy')" id="btrack-academy" class="btrack-btn spring-press py-2.5 px-2 rounded-xl text-xs font-bold brass-glass">Academy</button>
+                    <button type="button" onclick="setBookingTrack('franchise')" id="btrack-franchise" class="btrack-btn spring-press py-2.5 px-2 rounded-xl text-xs font-bold brass-glass">Franchise</button>
+                    <button type="button" onclick="setBookingTrack('career')" id="btrack-career" class="btrack-btn spring-press py-2.5 px-2 rounded-xl text-xs font-bold brass-glass">Careers</button>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider mb-2.5">3. Select Service, Diploma, Franchise Format or Role *</p>
+                <div id="booking-offerings-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+              </div>
+
+              <div class="flex items-center justify-between pt-4 border-t border-antiqueBrass/25">
+                <p class="text-xs text-espressoUmber/80 dark:text-champagneSand/85">
+                  Selected: <strong id="bstep1-summary" class="text-cognacWalnut dark:text-antiqueBrass">Signature Bridal HD &amp; Airbrush Makeup</strong>
+                </p>
+                <button
+                  type="button"
+                  onclick="goBookingStep(2)"
+                  class="shimmer-cta spring-press px-6 py-3 rounded-xl bg-gradient-to-r from-cognacWalnut to-espressoUmber dark:from-antiqueBrass dark:to-cognacWalnut text-warmAlabaster dark:text-deepUmber font-extrabold text-xs sm:text-sm shadow-lg flex items-center gap-2"
+                >
+                  <span>Choose Date &amp; Slot</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div id="booking-step-2" class="hidden space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="brass-glass rounded-2xl p-5 border border-antiqueBrass/45 space-y-3">
+                  <label for="booking-date-input" class="block text-xs font-bold uppercase tracking-wider text-cognacWalnut dark:text-antiqueBrass">
+                    Select Preferred Date (Monday – Sunday)
+                  </label>
+                  <input
+                    id="booking-date-input"
+                    type="date"
+                    onchange="renderBookingTimeSlots()"
+                    class="w-full px-4 py-3 rounded-xl bg-warmAlabaster/90 dark:bg-deepUmber/90 border border-antiqueBrass/45 text-sm font-bold focus:outline-none focus:border-antiqueBrass"
+                  />
+                  <p class="text-xs text-espressoUmber/75 dark:text-champagneSand/80">
+                    All Headmasters salons &amp; academies operate <strong>10:00 AM – 8:00 PM</strong>, 7 days a week.
+                  </p>
+                </div>
+
+                <div class="brass-glass rounded-2xl p-5 border border-antiqueBrass/45 space-y-3">
+                  <p class="text-xs font-bold uppercase tracking-wider text-cognacWalnut dark:text-antiqueBrass">
+                    Select Available Time Slot (IST)
+                  </p>
+                  <div id="booking-slots-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-4 border-t border-antiqueBrass/25">
+                <button type="button" onclick="goBookingStep(1)" class="px-5 py-2.5 rounded-xl brass-glass text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                  <span>Back</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="goBookingStep(3)"
+                  class="shimmer-cta spring-press px-6 py-3 rounded-xl bg-gradient-to-r from-cognacWalnut to-espressoUmber dark:from-antiqueBrass dark:to-cognacWalnut text-warmAlabaster dark:text-deepUmber font-extrabold text-xs sm:text-sm shadow-lg flex items-center gap-2"
+                >
+                  <span>Enter Your Details</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <form id="booking-step-3" onsubmit="confirmHeadmastersBooking(event)" class="hidden space-y-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold mb-1">Full Name *</label>
+                  <input id="b-guest-name" type="text" required placeholder="Your full name" class="w-full px-4 py-3 rounded-xl bg-warmAlabaster/90 dark:bg-velvetUmber border border-antiqueBrass/45 text-sm focus:outline-none focus:border-antiqueBrass" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">Mobile / WhatsApp Number *</label>
+                  <input id="b-guest-phone" type="tel" required placeholder="+91 98885 XXXXX" class="w-full px-4 py-3 rounded-xl bg-warmAlabaster/90 dark:bg-velvetUmber border border-antiqueBrass/45 text-sm focus:outline-none focus:border-antiqueBrass" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">Email Address *</label>
+                  <input id="b-guest-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-warmAlabaster/90 dark:bg-velvetUmber border border-antiqueBrass/45 text-sm focus:outline-none focus:border-antiqueBrass" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">Notes (Service Details, Course EMI, Franchise City or CV Link)</label>
+                  <input id="b-guest-notes" type="text" placeholder="Optional preferences or questions" class="w-full px-4 py-3 rounded-xl bg-warmAlabaster/90 dark:bg-velvetUmber border border-antiqueBrass/45 text-sm focus:outline-none focus:border-antiqueBrass" />
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-4 border-t border-antiqueBrass/25">
+                <button type="button" onclick="goBookingStep(2)" class="px-5 py-2.5 rounded-xl brass-glass text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                  <span>Change Time</span>
+                </button>
+                <button
+                  type="submit"
+                  class="shimmer-cta spring-press px-7 py-3.5 rounded-xl bg-botanicalEmerald text-warmAlabaster font-extrabold text-xs sm:text-sm shadow-xl flex items-center gap-2"
+                >
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                  <span>Confirm Headmasters Request</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- STEP 4 -->
+            <div id="booking-step-4" class="hidden text-center max-w-2xl mx-auto space-y-5 py-4">
+              <div class="w-16 h-16 rounded-2xl bg-botanicalEmerald/25 text-botanicalEmerald dark:text-antiqueBrass mx-auto flex items-center justify-center border border-antiqueBrass/50">
+                <i data-lucide="calendar-check-2" class="w-8 h-8"></i>
+              </div>
+              <h3 id="b-confirm-title" class="font-editorial text-2xl sm:text-3xl font-bold text-cognacWalnut dark:text-antiqueBrass">
+                Request Confirmed!
+              </h3>
+              <div id="b-confirm-receipt" class="brass-glass rounded-2xl p-5 border border-antiqueBrass/50 text-left text-xs space-y-2"></div>
+              <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button
+                  type="button"
+                  onclick="downloadLatestHeadmastersICS()"
+                  class="px-5 py-3 rounded-xl bg-antiqueBrass text-deepUmber font-extrabold text-xs flex items-center gap-2 shadow"
+                >
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                  <span>Download .ICS Calendar Invite</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="toggleBookingDrawerView('saved')"
+                  class="px-5 py-3 rounded-xl brass-glass border border-antiqueBrass/50 font-bold text-xs"
+                >
+                  View in My Bookings
+                </button>
+                <button
+                  type="button"
+                  onclick="goBookingStep(1)"
+                  class="px-4 py-3 text-xs font-bold text-cognacWalnut dark:text-antiqueBrass hover:underline"
+                >
+                  Book Another
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MY BOOKINGS LIST -->
+        <div id="saved-bookings-panel" class="hidden brass-glass rounded-3xl p-6 sm:p-8 border border-antiqueBrass/50 space-y-5">
+          <div class="flex items-center justify-between border-b border-antiqueBrass/25 pb-4">
+            <h3 class="font-editorial text-xl font-bold">My Headmasters Appointments &amp; Inquiries</h3>
+            <button type="button" onclick="toggleBookingDrawerView('new')" class="px-4 py-2 rounded-xl bg-antiqueBrass text-deepUmber text-xs font-bold">
+              + New Booking
+            </button>
+          </div>
+          <div id="saved-bookings-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (Matching All headmasters.in Footer Links & Info) -->
+  <footer class="relative border-t border-antiqueBrass/40 bg-warmAlabaster dark:bg-deepUmber pt-14 pb-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-4 space-y-3">
+          <!-- Matching [H][E][A][D] MASTERS "experience unlimited" Brand Lockup -->
+          <a href="#top" aria-label="HEADMASTERS — experience unlimited" class="inline-flex flex-col items-start group focus:outline-none select-none">
+            <div class="flex items-center gap-1 leading-none">
+              <span class="w-[24px] h-[25px] bg-academyMagenta text-white font-sans font-medium text-[14px] inline-flex items-center justify-center rounded-[2px] shadow-sm">H</span>
+              <span class="w-[24px] h-[25px] bg-academyMagenta text-white font-sans font-medium text-[14px] inline-flex items-center justify-center rounded-[2px] shadow-sm">E</span>
+              <span class="w-[24px] h-[25px] bg-academyMagenta text-white font-sans font-medium text-[14px] inline-flex items-center justify-center rounded-[2px] shadow-sm">A</span>
+              <span class="w-[24px] h-[25px] bg-academyMagenta text-white font-sans font-medium text-[14px] inline-flex items-center justify-center rounded-[2px] shadow-sm">D</span>
+              <span class="pl-1.5 font-sans font-normal text-[16px] tracking-[0.26em] text-espressoUmber dark:text-white uppercase">
+                MASTERS
+              </span>
+            </div>
+            <span class="mt-1.5 text-[10px] font-sans font-normal tracking-[0.34em] text-espressoUmber/85 dark:text-warmAlabaster/90 lowercase leading-none">
+              experience&nbsp;&nbsp;unlimited
+            </span>
+          </a>
+          <p class="text-xs sm:text-sm text-espressoUmber/80 dark:text-champagneSand/85 leading-relaxed">
+            Asia's Most Awarded Premium Salon Chain &amp; International Beauty Academy Network. Crafting beauty since 2002.
+          </p>
+          <p id="ist-live-status" class="text-xs font-mono text-botanicalEmerald dark:text-antiqueBrass font-bold">
+            Monday–Sunday • 10 AM – 8 PM IST
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 space-y-2.5 text-xs sm:text-sm">
+          <h4 class="font-editorial font-bold text-sm uppercase tracking-wider text-cognacWalnut dark:text-antiqueBrass">Contact &amp; Corporate Office</h4>
+          <p class="text-espressoUmber/85 dark:text-champagneSand/85">
+            <strong>Corporate Office:</strong> SCO 38–39, SECTOR 66A, Sahibzada Ajit Singh Nagar (Mohali), Punjab 140308
+          </p>
+          <p class="text-espressoUmber/85 dark:text-champagneSand/85">
+            <strong>Email:</strong> <a href="mailto:info@headmasters.in" class="underline font-bold">info@headmasters.in</a>
+          </p>
+          <p class="text-espressoUmber/85 dark:text-champagneSand/85">
+            <strong>Central Helpline:</strong> <a href="tel:+919888514006" class="underline font-bold">+91 98885-14006</a> • <strong>Patiala:</strong> <a href="tel:+919915177772" class="underline font-bold">+91 99151 77772</a>
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 space-y-2.5 text-xs">
+          <h4 class="font-editorial font-bold text-sm uppercase tracking-wider text-cognacWalnut dark:text-antiqueBrass">Know &amp; Connect</h4>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="#services-offered" class="brass-glass p-2.5 rounded-xl border border-antiqueBrass/40 hover:border-antiqueBrass font-bold">Our Services</a>
+            <a href="#academy-hub" class="brass-glass p-2.5 rounded-xl border border-antiqueBrass/40 hover:border-antiqueBrass font-bold">Academy</a>
+            <a href="#our-branches" class="brass-glass p-2.5 rounded-xl border border-antiqueBrass/40 hover:border-antiqueBrass font-bold">Locate Us</a>
+            <a href="#universal-scheduler" class="brass-glass p-2.5 rounded-xl border border-antiqueBrass/40 hover:border-antiqueBrass font-bold">Contact Us</a>
+            <a href="https://www.instagram.com/headmastersacademypatiala/?hl=en" target="_blank" rel="noopener noreferrer" class="brass-glass p-2.5 rounded-xl border border-antiqueBrass/40 hover:border-antiqueBrass font-bold flex items-center justify-between">
+              <span>Instagram</span>
+              <i data-lucide="instagram" class="w-3.5 h-3.5 text-academyMagenta"></i>
+            </a>
+            <a href="https://www.facebook.com/headmastersacademypatiala/" target="_blank" rel="noopener noreferrer" class="brass-glass p-2.5 rounded-xl border border-antiqueBrass/40 hover:border-antiqueBrass font-bold flex items-center justify-between">
+              <span>Facebook</span>
+              <i data-lucide="facebook" class="w-3.5 h-3.5 text-antiqueBrass"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-antiqueBrass/25 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-espressoUmber/75 dark:text-champagneSand/75">
+        <p>© Copyright Headmasters Salon &amp; Academy. All Rights Reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="https://headmasters.in/" target="_blank" rel="noopener noreferrer" class="hover:text-antiqueBrass">headmasters.in</a>
+          <span>•</span>
+          <a href="https://maps.app.goo.gl/q5qRyAsHg8N7aVvv6" target="_blank" rel="noopener noreferrer" class="hover:text-antiqueBrass">Google Maps</a>
+          <span>•</span>
+          <a href="https://jsdl.in/DT-99M6GXGS2AN" target="_blank" rel="noopener noreferrer" class="hover:text-antiqueBrass">Justdial</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING QUICK-ACTION DOCK (WhatsApp Us • Call Now • Book • Maps • Theme) -->
+  <nav
+    aria-label="Quick Action Dock"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 px-3 py-2 rounded-2xl brass-glass shadow-2xl border border-antiqueBrass/60 flex items-center gap-1.5 sm:gap-2"
+  >
+    <a
+      href="https://wa.me/919888514006?text=Hi%20Headmasters%20Team%2C%20I%20would%20like%20to%20enquire%20about%20services%20%2F%20academy%20%2F%20franchise."
+      target="_blank"
+      rel="noopener noreferrer"
+      title="WhatsApp Us"
+      class="dock-btn p-2.5 rounded-xl hover:bg-botanicalEmerald/20 flex items-center gap-1.5 text-xs font-bold text-botanicalEmerald dark:text-champagneSand"
+    >
+      <i data-lucide="message-circle" class="w-4 h-4 text-botanicalEmerald"></i>
+      <span class="hidden sm:inline">WhatsApp Us</span>
+    </a>
+
+    <a
+      href="tel:+919888514006"
+      title="Call Now (+91 98885-14006)"
+      class="dock-btn p-2.5 rounded-xl hover:bg-cognacWalnut/20 flex items-center gap-1.5 text-xs font-bold"
+    >
+      <i data-lucide="phone" class="w-4 h-4 text-cognacWalnut dark:text-antiqueBrass"></i>
+      <span class="hidden sm:inline">Call Now</span>
+    </a>
+
+    <button
+      type="button"
+      onclick="openBookingPreset('salon', 'Patiala — Bhupindra Rd Flagship')"
+      class="dock-btn shimmer-cta px-4 py-2 rounded-xl bg-gradient-to-r from-cognacWalnut to-espressoUmber dark:from-antiqueBrass dark:to-cognacWalnut text-warmAlabaster dark:text-deepUmber font-extrabold text-xs shadow-md"
+    >
+      Book Appointment
+    </button>
+
+    <a
+      href="https://maps.app.goo.gl/q5qRyAsHg8N7aVvv6"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Locate Us on Google Maps"
+      class="dock-btn p-2.5 rounded-xl hover:bg-cognacWalnut/20 flex items-center gap-1.5 text-xs font-bold"
+    >
+      <i data-lucide="map-pin" class="w-4 h-4 text-academyMagenta"></i>
+      <span class="hidden sm:inline">Locate Us</span>
+    </a>
+
+    <button
+      type="button"
+      onclick="toggleDualTheme()"
+      title="Toggle Dark / Light Theme"
+      aria-label="Toggle Theme"
+      class="dock-btn p-2.5 rounded-xl hover:bg-cognacWalnut/20 text-espressoUmber dark:text-antiqueBrass"
+    >
+      <i data-lucide="contrast" class="w-4 h-4"></i>
+    </button>
+  </nav>
+
+  <!-- TOAST NOTIFICATION -->
+  <div
+    id="toast-pill"
+    role="status"
+    aria-live="polite"
+    class="fixed top-24 right-4 z-50 max-w-sm px-4 py-3 rounded-2xl brass-glass border border-antiqueBrass shadow-2xl text-xs font-bold flex items-center gap-2.5 opacity-0 pointer-events-none translate-y-2 transition-all duration-300"
+  >
+    <i data-lucide="sparkles" class="w-4 h-4 text-antiqueBrass shrink-0"></i>
+    <span id="toast-text">Notification</span>
+  </div>
+
+  <script>
+    // 1. Dual Theme Switcher (Espresso Umber Dark <-> Champagne Sand Light)
+    function syncThemeButtonLabel() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const label = document.getElementById('theme-mode-label');
+      if (label) {
+        label.textContent = isDark ? 'Champagne Sand' : 'Espresso Umber';
+      }
+    }
+
+    function toggleDualTheme() {
+      document.documentElement.classList.toggle('dark');
+      syncThemeButtonLabel();
+      showToast(
+        document.documentElement.classList.contains('dark')
+          ? 'Switched to Espresso Umber & Antique Brass'
+          : 'Switched to Champagne Sand & Cognac Walnut'
+      );
+    }
+
+    document.getElementById('theme-toggle-btn')?.addEventListener('click', toggleDualTheme);
+
+    // 2. 7-Zone Architectural Interior Walkthrough
+    const INTERIOR_ZONES = [
+      {
+        tag: 'Zone 01 • Signature Reception',
+        title: 'Cognac Walnut Slats, 3D Brass Letters & Emerald Velvet',
+        desc: 'Guests arrive in an intimate hospitality lounge anchored by vertical cognac-walnut slats, illuminated 3D metallic HEADMASTERS lettering, deep botanical emerald tufted velvet sofas, geometric marble flooring, and complimentary refreshments.'
+      },
+      {
+        tag: 'Zone 02 • Chandelier Atrium',
+        title: 'Fluted Alabaster Desk & Crystal Chandelier Lobby',
+        desc: 'Our fluted ivory-cream concierge counter trimmed in mirror-finish burnished brass sits beneath a tiered crystal chandelier and ribbed architectural feature wall.'
+      },
+      {
+        tag: 'Zone 03 • Men’s Grooming & Styling',
+        title: 'Hydraulic Grooming Chairs & Gold Floating Canopy',
+        desc: 'Ergonomic hydraulic grooming chairs orbit a double-sided gold oval mirror island beneath a recessed gold-lit ceiling canopy and pH Laboratories retail tower.'
+      },
+      {
+        tag: 'Zone 04 • Couture Hair Gallery',
+        title: 'Illuminated Gold Capsule Mirrors & International Brand Bar',
+        desc: 'Four floor-to-ceiling gold capsule LED arches paired with olive-sage quilted styling chairs and dedicated Schwarzkopf Professional and L’Oréal Professionnel backbars.'
+      },
+      {
+        tag: 'Zone 05 • Hair Spa & Color',
+        title: 'Marble Aisle & pH Laboratories Bar',
+        desc: 'A symmetrical corridor paved in glossy dark marble leads to ergonomic ceramic backwash stations under an illuminated pH Laboratories ritual display.'
+      },
+      {
+        tag: 'Zone 06 • Grand Styling Island',
+        title: 'Crystal Chandeliers & Brass Halo Mirrors',
+        desc: 'Multiple crystal chandeliers illuminate a central white-and-brass styling island fitted with circular halo-lit mirrors, tufted chairs, and a full Schwarzkopf Professional color bar.'
+      },
+      {
+        tag: 'Zone 07 • European Hygiene Standards',
+        title: 'Derma-Certified Medi-Aesthetics & Clinical Facial Suite',
+        desc: 'Dedicated clinical skin & aesthetics treatment beds equipped with digital facial steamers, sterile instrument trolleys, and uniformed estheticians.'
+      }
+    ];
+
+    function inspectInteriorZone(idx) {
+      const z = INTERIOR_ZONES[idx];
+      if (!z) return;
+      const drawer = document.getElementById('zone-spec-drawer');
+      document.getElementById('zone-spec-tag').textContent = z.tag;
+      document.getElementById('zone-spec-title').textContent = z.title;
+      document.getElementById('zone-spec-desc').textContent = z.desc;
+      if (window.gsap && drawer) {
+        gsap.fromTo(drawer, { scale: 0.99 }, { scale: 1, duration: 0.35, ease: 'back.out(1.6)' });
+      }
+      drawer?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // 3. Services We Offer (Hair | Makeup | Skin | Nails | Aesthetics)
+    let activeServiceCat = 'ALL';
+
+    const SERVICES_CATALOG = [
+      {
+        cat: 'HAIR',
+        badge: 'Hair Architecture',
+        title: 'Couture Haircuts, Balayage & Global Color',
+        desc: 'Precision hair designing, dimensional foil highlights, ombré, and root-to-tip global color crafted with Schwarzkopf Professional & L’Oréal Professionnel.',
+        offering: 'Balayage, Global Color & Keratin Ritual'
+      },
+      {
+        cat: 'HAIR',
+        badge: 'Hair Texture & Spa',
+        title: 'Keratin, Hair Botox, Nanoplastia & pH Scalp Spa',
+        desc: 'Frizz-free cysteine smoothening, restorative hair botox, and relaxing pH Laboratories ceramic-backwash scalp therapies plus men’s clipper grooming.',
+        offering: 'pH Laboratories Scalp & Hair Spa Ritual'
+      },
+      {
+        cat: 'MAKEUP',
+        badge: 'Makeup Studio',
+        title: 'Signature Bridal HD, Airbrush & Party Glam',
+        desc: 'Over 10,000+ successful bridal makeovers using MAC, Huda Beauty, NARS & Kryolan, complete with luxury dupatta draping and editorial hairstyling.',
+        offering: 'Signature Bridal HD & Airbrush Makeup'
+      },
+      {
+        cat: 'SKIN',
+        badge: 'Skin Rituals',
+        title: 'O3+ & Dermalogica Brightening Facials & Body Spa',
+        desc: 'Customized skin-type facials, pre-bridal radiance packages, full-body polishing, and hygienic cartridge waxing in serene treatment rooms.',
+        offering: 'Derma-Certified Hydra & Oxygen Facial'
+      },
+      {
+        cat: 'NAILS',
+        badge: 'Nail Couture',
+        title: 'Gel & Acrylic Extensions, 3D Bridal Art & Spa Pedicure',
+        desc: 'Custom bridal nail extensions, chrome & French finishes, and deeply relaxing manicure-pedicure rituals.',
+        offering: 'Gel / Acrylic Nail Extensions & Bridal Art'
+      },
+      {
+        cat: 'AESTHETICS',
+        badge: 'Clinical Aesthetics',
+        title: 'Hydra-Dermabrasion, Chemical Peels & Microblading',
+        desc: 'USA-FDA approved & derma-certified oxygen facials, targeted chemical peels, anti-aging LED therapy, and semi-permanent brow microblading.',
+        offering: 'Derma-Certified Hydra & Oxygen Facial'
+      }
+    ];
+
+    function setServiceCategory(cat) {
+      activeServiceCat = cat;
+      document.querySelectorAll('.srv-tab').forEach((btn) => {
+        btn.className =
+          btn.dataset.scat === cat
+            ? 'srv-tab spring-press px-3.5 py-2 rounded-xl text-xs font-bold bg-cognacWalnut text-warmAlabaster dark:bg-antiqueBrass dark:text-deepUmber shadow'
+            : 'srv-tab spring-press px-3.5 py-2 rounded-xl text-xs font-bold';
+      });
+      renderServicesGrid();
+    }
+
+    function renderServicesGrid() {
+      const grid = document.getElementById('services-cards-grid');
+      if (!grid) return;
+      const list = SERVICES_CATALOG.filter((s) => activeServiceCat === 'ALL' || s.cat === activeServiceCat);
+      grid.innerHTML = list
+        .map(
+          (s) => `
+          <article class="brass-glass spotlight-card spring-press rounded-3xl p-6 border border-antiqueBrass/45 hover:border-antiqueBrass flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-cognacWalnut/20 text-cognacWalnut dark:text-antiqueBrass text-[10px] font-bold uppercase tracking-widest">
+                ${s.badge}
+              </span>
+              <h3 class="font-editorial text-lg font-bold">${s.title}</h3>
+              <p class="text-xs sm:text-sm text-espressoUmber/80 dark:text-champagneSand/85 leading-relaxed">${s.desc}</p>
+            </div>
+            <div class="pt-3 border-t border-antiqueBrass/20 flex items-center justify-between">
+              <button
+                type="button"
+                onclick="openBookingPreset('salon', 'Patiala — Bhupindra Rd Flagship', '${s.offering}')"
+                class="text-xs font-bold text-cognacWalnut dark:text-antiqueBrass hover:underline flex items-center gap-1"
+              >
+                <span>Enquire / Book Now</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    // 4. Bridal Vanity Interactive Customizer
+    const BRIDAL_RITUALS = [
+      { title: 'Signature Bridal HD & Airbrush Makeup', note: 'MAC, Huda Beauty, NARS & Kryolan', selected: true },
+      { title: 'Pre-Bridal Radiance & Body Polishing', note: 'O3+ & Dermalogica brightening rituals', selected: true },
+      { title: 'Couture Bridal Hair & Dupatta Draping', note: 'Custom floral & jewelry styling', selected: true },
+      { title: 'Bridal Gel Extensions & Chrome Nail Art', note: 'Matching bridal palette & spa pedicure', selected: true }
+    ];
+
+    function renderBridalRituals() {
+      const grid = document.getElementById('bridal-rituals-grid');
+      const countEl = document.getElementById('bridal-selected-count');
+      if (!grid) return;
+      const activeCount = BRIDAL_RITUALS.filter((r) => r.selected).length;
+      if (countEl) countEl.textContent = `${activeCount} of 4 Bridal Rituals Selected`;
+
+      grid.innerHTML = BRIDAL_RITUALS.map(
+        (r, idx) => `
+        <button
+          type="button"
+          onclick="toggleBridalRitual(${idx})"
+          class="spring-press text-left p-3.5 rounded-2xl border transition flex items-center justify-between gap-3 ${
+            r.selected
+              ? 'border-2 border-antiqueBrass bg-antiqueBrass/15 shadow-md'
+              : 'border-antiqueBrass/25 bg-deepUmber/50 opacity-75 hover:opacity-100'
+          }"
+        >
+          <div>
+            <p class="font-editorial font-bold text-xs sm:text-sm text-warmAlabaster">${r.title}</p>
+            <p class="text-[11px] text-champagneSand/80 mt-0.5">${r.note}</p>
+          </div>
+          <span class="w-7 h-7 rounded-full flex items-center justify-center font-extrabold text-xs shrink-0 ${
+            r.selected ? 'bg-antiqueBrass text-deepUmber' : 'border border-dashed border-antiqueBrass/50 text-champagneSand'
+          }">
+            ${r.selected ? '✓' : '+'}
+          </span>
+        </button>
+      `
+      ).join('');
+    }
+
+    function toggleBridalRitual(idx) {
+      BRIDAL_RITUALS[idx].selected = !BRIDAL_RITUALS[idx].selected;
+      renderBridalRituals();
+    }
+
+    // 5. All 27 Active Cities + Detailed Branch Cards (From headmasters.in)
+    const ALL_ACTIVE_CITIES = [
+      'Mohali', 'Patiala', 'Amritsar', 'Faridkot', 'Batala', 'Khanna', 'Barnala',
+      'Bathinda', 'Raipur', 'Pathankot', 'Panchkula', 'Gurdaspur', 'Malerkotla',
+      'Sangrur', 'Pehowa', 'Jalandhar', 'Surat', 'Moga', 'Phagwara', 'Ludhiana',
+      'Muktsar', 'Rohtak', 'Gurugram (Golf Course Rd)', 'Patna', 'Jagraon', 'Hoshiarpur', 'Chandigarh'
+    ];
+
+    const BRANCH_DIRECTORY = [
+      {
+        city: 'Mohali (Corporate HQ & Flagship)',
+        address: 'Corporate Office: SCO 38–39, Sector 66 A & Flagship Salon/Academy SCO 24, Sector 79, Mohali, Punjab 140308',
+        phones: ['+91 98885-14006', '+91 98150 85777'],
+        mapUrl: 'https://headmasters.in/locate-us/',
+        presetBranch: 'Mohali — Sector 79 Flagship',
+        tag: 'Corporate HQ + Salon + Academy'
+      },
+      {
+        city: 'Patiala (Bhupindra Rd & Leela Bhawan)',
+        address: '2nd Floor, SCO-26-A, Bhupindra Rd, above Malabar Jewellers, Patiala, Punjab 147001',
+        phones: ['+91 99151 77772', '+91 98150 74077'],
+        mapUrl: 'https://maps.app.goo.gl/q5qRyAsHg8N7aVvv6',
+        presetBranch: 'Patiala — Bhupindra Rd Flagship',
+        tag: 'Flagship Salon + Academy'
+      },
+      {
+        city: 'Chandigarh (Founding City Since 2002)',
+        address: 'Headmasters Luxury Salon & International Beauty Academy Network, Chandigarh',
+        phones: ['+91 98150 74477'],
+        mapUrl: 'https://headmasters.in/locate-us/',
+        presetBranch: 'Chandigarh — Salon & Academy',
+        tag: 'Founding City • Salon + Academy'
+      },
+      {
+        city: 'Jalandhar (Model Town)',
+        address: 'SCO-579, 1st Floor, Above Nik Bakers, Model Town, Jalandhar, Punjab 144003',
+        phones: ['+91 98782 00377'],
+        mapUrl: 'https://headmasters.in/locate-us/',
+        presetBranch: 'Jalandhar — Model Town',
+        tag: 'Salon + Academy'
+      },
+      {
+        city: 'Amritsar & Ludhiana',
+        address: 'Full-Service Luxury Unisex Salons & International Beauty Academies in Amritsar (+91 98151 99964) & Ludhiana',
+        phones: ['+91 98151 99964', '+91 98885 14006'],
+        mapUrl: 'https://headmasters.in/locate-us/',
+        presetBranch: 'Amritsar — Salon & Academy',
+        tag: 'Punjab Hubs'
+      },
+      {
+        city: 'Gurugram (Golf Course Rd)',
+        address: 'F-9/05, Golf Course Rd, Block F, DLF Phase 1, Sector 26A, Gurugram, Haryana 122002',
+        phones: ['+91 98885 14006'],
+        mapUrl: 'https://headmasters.in/locate-us/',
+        presetBranch: 'Gurugram — Golf Course Rd (DLF Phase 1)',
+        tag: 'Delhi-NCR Luxury Salon'
+      },
+      {
+        city: 'Panchkula & Bathinda',
+        address: 'Panchkula: SCO 58–59, Sector 11 (+91 90410 09111) • Bathinda: Civil Lines & 100 Feet Rd (+91 96974 87777)',
+        phones: ['+91 90410 09111', '+91 96974 87777'],
+        mapUrl: 'https://headmasters.in/locate-us/',
+        presetBranch: 'Panchkula — Sector 11',
+        tag: 'Salon + Academy'
+      },
+      {
+        city: 'Khanna, Sangrur, Barnala & Malerkotla',
+        address: 'Khanna (+91 98150 70177) • Sangrur (+91 98150 33077) • Barnala (+91 98142 44552) • Malerkotla (+91 98156 44077)',
+        phones: ['+91 98150 70177', '+91 98150 33077'],
+        mapUrl: 'https://headmasters.in/locate-us/',
+        presetBranch: 'Khanna — GTB Market',
+        tag: 'Malwa Region Network'
+      },
+      {
+        city: 'Faridkot, Batala, Pathankot & Gurdaspur',
+        address: 'Active Headmasters Luxury Salons serving Faridkot, Batala, Pathankot & Gurdaspur across Punjab',
+        phones: ['+91 98885 14006'],
+        mapUrl: 'https://headmasters.in/locate-us/',
+        presetBranch: 'Faridkot / Batala / Pathankot / Gurdaspur',
+        tag: 'Majha & Doaba Network'
+      },
+      {
+        city: 'Moga, Jagraon, Hoshiarpur, Phagwara & Muktsar',
+        address: 'Full-service salons in Moga, Jagraon, Hoshiarpur, Phagwara (Milan Square) & Sri Muktsar Sahib (+91 82640 33233)',
+        phones: ['+91 82640 33233'],
+        mapUrl: 'https://headmasters.in/locate-us/',
+        presetBranch: 'Muktsar / Phagwara',
+        tag: 'Punjab Network'
+      },
+      {
+        city: 'Pehowa & Rohtak (Haryana)',
+        address: 'Pehowa: Sahni Tower, Ambala Rd (+91 90411 43177) • Rohtak: J Square Complex, Delhi Rd',
+        phones: ['+91 90411 43177'],
+        mapUrl: 'https://headmasters.in/locate-us/',
+        presetBranch: 'Pehowa / Kurukshetra / Rohtak (Haryana)',
+        tag: 'Haryana Network'
+      },
+      {
+        city: 'Surat, Raipur & Patna (Pan-India)',
+        address: 'Expanding Headmasters luxury salon experiences in Surat (Gujarat), Raipur (Chhattisgarh) & Patna (Bihar)',
+        phones: ['+91 98885 14006'],
+        mapUrl: 'https://headmasters.in/locate-us/',
+        presetBranch: 'Indore / Surat / Raipur / Patna / Srinagar',
+        tag: 'Pan-India Presence'
+      }
+    ];
+
+    function renderAllCitiesPills() {
+      const container = document.getElementById('all-cities-pills');
+      if (!container) return;
+      container.innerHTML = ALL_ACTIVE_CITIES.map(
+        (city) => `
+          <button
+            type="button"
+            onclick="filterByCityPill('${city.replace(/'/g, "\\'")}')"
+            class="spring-press px-3 py-1 rounded-full text-[11px] font-bold bg-espressoUmber/10 dark:bg-espressoUmber hover:bg-cognacWalnut hover:text-warmAlabaster dark:hover:bg-antiqueBrass dark:hover:text-deepUmber transition"
+          >
+            ${city}
+          </button>
+        `
+      ).join('');
+    }
+
+    function filterByCityPill(cityName) {
+      const input = document.getElementById('branch-search-input');
+      if (input) {
+        input.value = cityName.split(' ')[0];
+        renderBranchDirectory();
+      }
+    }
+
+    function renderBranchDirectory() {
+      const grid = document.getElementById('branch-cards-grid');
+      const query = (document.getElementById('branch-search-input')?.value || '').trim().toLowerCase();
+      if (!grid) return;
+
+      const filtered = BRANCH_DIRECTORY.filter(
+        (b) =>
+          !query ||
+          b.city.toLowerCase().includes(query) ||
+          b.address.toLowerCase().includes(query) ||
+          b.tag.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full brass-glass rounded-2xl p-6 text-center space-y-2">
+            <p class="font-editorial font-bold text-base">Headmasters Branch Active in "${query.toUpperCase()}"</p>
+            <p class="text-xs text-espressoUmber/80 dark:text-champagneSand/85">Call our Central Branch Desk at <a href="tel:+919888514006" class="underline font-bold">+91 98885-14006</a> or book your visit online below.</p>
+            <button type="button" onclick="document.getElementById('branch-search-input').value=''; renderBranchDirectory();" class="px-4 py-2 rounded-xl bg-antiqueBrass text-deepUmber text-xs font-bold">Show All Regional Hubs</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (b) => `
+          <article class="brass-glass spotlight-card spring-press rounded-3xl p-5 border border-antiqueBrass/45 hover:border-antiqueBrass flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-botanicalEmerald/25 text-botanicalEmerald dark:text-antiqueBrass text-[10px] font-bold uppercase tracking-wider">
+                  ${b.tag}
+                </span>
+                <a href="${b.mapUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-cognacWalnut dark:text-antiqueBrass hover:underline flex items-center gap-1">
+                  <span>Locate Us</span>
+                  <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                </a>
+              </div>
+              <h3 class="font-editorial text-lg font-bold">${b.city}</h3>
+              <p class="text-xs text-espressoUmber/80 dark:text-champagneSand/85 leading-relaxed">${b.address}</p>
+            </div>
+            <div class="pt-3 border-t border-antiqueBrass/25 flex flex-wrap items-center justify-between gap-2">
+              <a href="tel:${b.phones[0].replace(/[^+\d]/g, '')}" class="text-xs font-bold hover:underline flex items-center gap-1">
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-antiqueBrass"></i>
+                <span>${b.phones[0]}</span>
+              </a>
+              <button
+                type="button"
+                onclick="openBookingPreset('salon', '${b.presetBranch}')"
+                class="px-3 py-1.5 rounded-xl bg-cognacWalnut text-warmAlabaster dark:bg-antiqueBrass dark:text-deepUmber font-extrabold text-[11px] hover:brightness-105 transition"
+              >
+                Book Branch
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // 6. Certificate Tracker
+    const SAMPLE_CERTIFICATES = {
+      'HM-2024-PTL-884': {
+        student: 'Dhruv',
+        program: 'International Hair Designing & Salon Internship',
+        campus: 'Headmasters Academy — Patiala (Bhupindra Road)',
+        status: 'VERIFIED ACTIVE • Global Recognition (India & Canada)'
+      },
+      'HM-2024-CHD-419': {
+        student: 'Jashan Dhillon',
+        program: 'Professional Diploma in Cosmetology (Hair, Skin & Makeup)',
+        campus: 'Headmasters Academy — Chandigarh & Patiala Network',
+        status: 'VERIFIED ACTIVE • Certified Cosmetologist & Makeup Artist'
+      }
+    };
+
+    function fillSampleCert(code) {
+      const input = document.getElementById('cert-id-input');
+      if (input) {
+        input.value = code;
+        verifyAcademyCertificate();
+      }
+    }
+
+    function verifyAcademyCertificate(e) {
+      if (e) e.preventDefault();
+      const raw = (document.getElementById('cert-id-input')?.value || '').trim().toUpperCase();
+      const box = document.getElementById('cert-result-card');
+      if (!box) return;
+
+      const found = SAMPLE_CERTIFICATES[raw];
+      if (found) {
+        box.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-extrabold text-botanicalEmerald dark:text-antiqueBrass">${raw}</span>
+            <span class="px-2 py-0.5 rounded-full bg-botanicalEmerald text-warmAlabaster text-[10px] font-bold">VERIFIED</span>
+          </div>
+          <p class="font-bold text-sm mt-1">${found.student} — ${found.program}</p>
+          <p class="text-espressoUmber/80 dark:text-champagneSand/85">${found.campus}</p>
+          <p class="text-[11px] font-semibold text-botanicalEmerald dark:text-antiqueBrass">${found.status}</p>
+        `;
+      } else {
+        box.innerHTML = `
+          <p class="font-bold text-cognacWalnut dark:text-antiqueBrass">Certificate ID "${raw || 'ENTERED'}" Registry Lookup</p>
+          <p class="text-espressoUmber/80 dark:text-champagneSand/85">Call Headmasters Central Academy Registry at <a href="tel:+919888514006" class="underline font-bold">+91 98885-14006</a> or visit <a href="https://headmasters.in/academy/certificate-tracker/" target="_blank" rel="noopener noreferrer" class="underline font-bold">headmasters.in/academy/certificate-tracker</a>.</p>
+        `;
+      }
+    }
+
+    // 7. Universal Scheduler (Salon • Academy • Franchise • Join Our Team Careers)
+    const BOOKING_OFFERINGS = {
+      salon: [
+        { name: 'Signature Bridal HD & Airbrush Makeup', meta: 'MAC / Huda Beauty / Kryolan • 180 mins' },
+        { name: 'Balayage, Global Color & Keratin Ritual', meta: 'Schwarzkopf / L’Oréal Professionnel • 150 mins' },
+        { name: 'Derma-Certified Hydra & Oxygen Facial', meta: 'Clinical Skin & Aesthetics • 75 mins' },
+        { name: 'pH Laboratories Scalp & Hair Spa Ritual', meta: 'Luxury Backwash Gallery • 60 mins' },
+        { name: 'Gel / Acrylic Nail Extensions & Bridal Art', meta: 'Nail Couture Studio • 90 mins' },
+        { name: 'Couture Haircut, Blow-Dry & Men’s Grooming', meta: 'Unisex Styling Floor • 60 mins' }
+      ],
+      academy: [
+        { name: 'Professional Diploma in Cosmetology (0% EMI)', meta: 'Hair + Skin + Makeup + Nails + Free Salon Internship' },
+        { name: 'Masters / Diploma in Bridal & HD Makeup', meta: 'Basic, Pro, Diploma & Masters • Portfolio Shoot' },
+        { name: 'International Hairdressing & Barbering Course', meta: 'UK • India • Canada Career Track' },
+        { name: 'Clinical Skin & Nail Technician Certification', meta: 'Hands-on Aesthetics & Nail Art Diploma' }
+      ],
+      franchise: [
+        { name: 'Luxury Salon Franchise (₹80–90L • 2000–3000 sq ft)', meta: '18–24 Mos Avg. ROI • Full Flagship Setup' },
+        { name: 'Studio Salon Franchise (₹65–75L • 1200–1500 sq ft)', meta: '18–24 Mos Avg. ROI • Compact Boutique Salon' },
+        { name: 'Beauty Academy Franchise (₹50–60L • 2000–3000 sq ft)', meta: 'Dedicated Cosmetology & Makeup Institute' }
+      ],
+      career: [
+        { name: 'Senior Hair Stylist / Colorist / Barber', meta: 'Full-Time Salon Role Across 40+ Branches' },
+        { name: 'Bridal, HD & Editorial Makeup Artist', meta: 'Luxury Salon & Bridal Studio Team' },
+        { name: 'Skin Therapist / Clinical Aesthetician / Nail Tech', meta: 'Derma-Certified Wellness Suite' },
+        { name: 'Academy Educator / Salon Manager', meta: '15+ Beauty Academies & Corporate Operations' }
+      ]
+    };
+
+    const HM_BOOKINGS_KEY = 'headmasters_complete_bookings_v2';
+
+    const bookingState = {
+      track: 'salon',
+      selectedOffering: 'Signature Bridal HD & Airbrush Makeup',
+      selectedSlot: '11:30 AM',
+      latestRecord: null
+    };
+
+    function getSavedHmBookings() {
+      try {
+        return JSON.parse(localStorage.getItem(HM_BOOKINGS_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveHmBookings(arr) {
+      try {
+        localStorage.setItem(HM_BOOKINGS_KEY, JSON.stringify(arr));
+      } catch {}
+      const badge = document.getElementById('my-bookings-badge');
+      if (badge) badge.textContent = String(arr.length);
+    }
+
+    function setBookingTrack(track) {
+      bookingState.track = track;
+      ['salon', 'academy', 'franchise', 'career'].forEach((t) => {
+        const b = document.getElementById(`btrack-${t}`);
+        if (!b) return;
+        b.className =
+          t === track
+            ? 'btrack-btn spring-press py-2.5 px-2 rounded-xl text-xs font-bold bg-cognacWalnut text-warmAlabaster dark:bg-antiqueBrass dark:text-deepUmber shadow'
+            : 'btrack-btn spring-press py-2.5 px-2 rounded-xl text-xs font-bold brass-glass';
+      });
+      const list = BOOKING_OFFERINGS[track] || BOOKING_OFFERINGS.salon;
+      if (!list.some((x) => x.name === bookingState.selectedOffering)) {
+        bookingState.selectedOffering = list[0].name;
+      }
+      renderBookingOfferings();
+    }
+
+    function renderBookingOfferings() {
+      const grid = document.getElementById('booking-offerings-grid');
+      if (!grid) return;
+      const list = BOOKING_OFFERINGS[bookingState.track] || BOOKING_OFFERINGS.salon;
+      grid.innerHTML = list
+        .map((item) => {
+          const active = item.name === bookingState.selectedOffering;
+          return `
+            <button
+              type="button"
+              onclick="selectBookingOffering('${item.name.replace(/'/g, "\\'")}')"
+              class="spring-press text-left p-4 rounded-2xl border transition ${
+                active
+                  ? 'border-2 border-antiqueBrass bg-cognacWalnut/15 dark:bg-antiqueBrass/15 shadow'
+                  : 'brass-glass border-antiqueBrass/35 hover:border-antiqueBrass'
+              }"
+            >
+              <p class="font-editorial font-bold text-sm">${item.name}</p>
+              <p class="text-[11px] text-espressoUmber/75 dark:text-champagneSand/80 mt-1">${item.meta}</p>
+            </button>
+          `;
+        })
+        .join('');
+      const sumEl = document.getElementById('bstep1-summary');
+      if (sumEl) sumEl.textContent = bookingState.selectedOffering;
+    }
+
+    function selectBookingOffering(name) {
+      bookingState.selectedOffering = name;
+      renderBookingOfferings();
+    }
+
+    function renderBookingTimeSlots() {
+      const grid = document.getElementById('booking-slots-grid');
+      if (!grid) return;
+      const slots = ['10:30 AM', '11:30 AM', '1:00 PM', '2:30 PM', '4:00 PM', '5:30 PM', '6:45 PM'];
+      grid.innerHTML = slots
+        .map((s) => {
+          const active = s === bookingState.selectedSlot;
+          return `
+            <button
+              type="button"
+              onclick="bookingState.selectedSlot='${s}'; renderBookingTimeSlots();"
+              class="spring-press py-2.5 px-2 rounded-xl text-xs font-bold border transition ${
+                active
+                  ? 'bg-cognacWalnut text-warmAlabaster dark:bg-antiqueBrass dark:text-deepUmber border-antiqueBrass shadow'
+                  : 'border-antiqueBrass/40 hover:border-antiqueBrass'
+              }"
+            >
+              ${s}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function goBookingStep(step) {
+      [1, 2, 3, 4].forEach((n) => {
+        document.getElementById(`booking-step-${n}`)?.classList.toggle('hidden', n !== step);
+        const pill = document.getElementById(`bstep-pill-${n}`);
+        if (pill) {
+          pill.className =
+            n === step
+              ? 'flex items-center gap-2.5 p-2.5 rounded-xl bg-cognacWalnut/15 dark:bg-antiqueBrass/15 border border-antiqueBrass/60 font-bold'
+              : n < step
+              ? 'flex items-center gap-2.5 p-2.5 rounded-xl opacity-90 font-semibold text-botanicalEmerald dark:text-antiqueBrass'
+              : 'flex items-center gap-2.5 p-2.5 rounded-xl opacity-55 font-semibold';
+        }
+      });
+      if (step === 2) renderBookingTimeSlots();
+    }
+
+    function confirmHeadmastersBooking(e) {
+      e.preventDefault();
+      const branch = document.getElementById('booking-branch-select')?.value || 'Patiala — Bhupindra Rd Flagship';
+      const dateVal = document.getElementById('booking-date-input')?.value || new Date().toISOString().split('T')[0];
+      const name = document.getElementById('b-guest-name')?.value.trim() || '';
+      const phone = document.getElementById('b-guest-phone')?.value.trim() || '';
+      const email = document.getElementById('b-guest-email')?.value.trim() || '';
+      const notes = document.getElementById('b-guest-notes')?.value.trim() || '';
+
+      const rec = {
+        id: `HM-${Date.now().toString().slice(-6)}`,
+        branch,
+        track: bookingState.track,
+        offering: bookingState.selectedOffering,
+        dateISO: dateVal,
+        time: bookingState.selectedSlot,
+        name,
+        phone,
+        email,
+        notes
+      };
+
+      const existing = getSavedHmBookings();
+      existing.unshift(rec);
+      saveHmBookings(existing);
+      bookingState.latestRecord = rec;
+
+      document.getElementById('b-confirm-title').textContent = `Confirmed for ${rec.name}!`;
+      document.getElementById('b-confirm-receipt').innerHTML = `
+        <div class="flex justify-between"><span class="opacity-75">Reference ID:</span><strong class="text-cognacWalnut dark:text-antiqueBrass">${rec.id}</strong></div>
+        <div class="flex justify-between"><span class="opacity-75">Branch / Office:</span><strong>${rec.branch}</strong></div>
+        <div class="flex justify-between"><span class="opacity-75">Selection:</span><strong>${rec.offering}</strong></div>
+        <div class="flex justify-between"><span class="opacity-75">Date &amp; Time:</span><strong>${rec.dateISO} at ${rec.time} IST</strong></div>
+      `;
+
+      goBookingStep(4);
+      showToast(`Headmasters Reference #${rec.id} Confirmed!`);
+    }
+
+    function downloadHeadmastersICS(rec) {
+      if (!rec) return;
+      const [y, m, d] = rec.dateISO.split('-').map(Number);
+      const start = new Date(y, m - 1, d, 11, 30, 0);
+      const end = new Date(start.getTime() + 90 * 60000);
+      const pad = (n) => String(n).padStart(2, '0');
+      const fmt = (dt) => `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}T${pad(dt.getHours())}${pad(dt.getMinutes())}00`;
+
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Headmasters Salon & Academy//India//EN',
+        'BEGIN:VEVENT',
+        `UID:${rec.id}@headmasters.in`,
+        `DTSTAMP:${fmt(new Date())}`,
+        `DTSTART:${fmt(start)}`,
+        `DTEND:${fmt(end)}`,
+        `SUMMARY:Headmasters — ${rec.offering}`,
+        `LOCATION:${rec.branch} (https://headmasters.in/)`,
+        `DESCRIPTION:Ref #${rec.id} for ${rec.name} (${rec.time} IST).`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Headmasters-${rec.id}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Calendar invite (.ICS) downloaded!');
+    }
+
+    function downloadLatestHeadmastersICS() {
+      if (bookingState.latestRecord) downloadHeadmastersICS(bookingState.latestRecord);
+    }
+
+    function toggleBookingDrawerView(view) {
+      const engine = document.getElementById('booking-engine-card');
+      const panel = document.getElementById('saved-bookings-panel');
+      if (view === 'saved') {
+        engine?.classList.add('hidden');
+        panel?.classList.remove('hidden');
+        renderSavedHmBookings();
+      } else {
+        panel?.classList.add('hidden');
+        engine?.classList.remove('hidden');
+      }
+    }
+
+    function renderSavedHmBookings() {
+      const container = document.getElementById('saved-bookings-list');
+      if (!container) return;
+      const list = getSavedHmBookings();
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-xs text-espressoUmber/75 dark:text-champagneSand/80 py-4">No requests saved yet. Schedule a salon service, academy tour, franchise call, or career interview above.</p>`;
+        return;
+      }
+      container.innerHTML = list
+        .map(
+          (item) => `
+          <div class="p-4 rounded-2xl border border-antiqueBrass/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <span class="text-[11px] font-mono font-bold text-cognacWalnut dark:text-antiqueBrass">#${item.id} • ${item.branch}</span>
+              <h4 class="font-editorial font-bold text-sm">${item.offering}</h4>
+              <p class="text-xs text-espressoUmber/75 dark:text-champagneSand/80">${item.dateISO} at ${item.time} IST • ${item.name}</p>
+            </div>
+            <button type="button" onclick="deleteHmBooking('${item.id}')" class="px-3 py-1.5 rounded-xl border border-red-400/50 text-red-500 text-xs font-bold self-start sm:self-center">Cancel</button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function deleteHmBooking(id) {
+      const updated = getSavedHmBookings().filter((x) => x.id !== id);
+      saveHmBookings(updated);
+      renderSavedHmBookings();
+      showToast(`Reference #${id} cancelled.`);
+    }
+
+    function openBookingPreset(track, branchLabel, offeringName) {
+      toggleBookingDrawerView('new');
+      const sel = document.getElementById('booking-branch-select');
+      if (sel && branchLabel) {
+        for (let i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === branchLabel) {
+            sel.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      setBookingTrack(track || 'salon');
+      if (offeringName) {
+        bookingState.selectedOffering = offeringName;
+        renderBookingOfferings();
+      }
+      goBookingStep(1);
+      document.getElementById('universal-scheduler')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 8. Toast Helper, IST Clock, Canvas Sparkles & GSAP Choreography
+    let toastTimeout;
+    function showToast(msg) {
+      const pill = document.getElementById('toast-pill');
+      const txt = document.getElementById('toast-text');
+      if (!pill || !txt) return;
+      txt.textContent = msg;
+      pill.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        pill.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+      }, 3400);
+    }
+
+    function initISTClock() {
+      const el = document.getElementById('ist-live-status');
+      if (!el) return;
+      const update = () => {
+        try {
+          const t = new Date().toLocaleTimeString('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: 'numeric',
+            minute: '2-digit'
+          });
+          el.textContent = `IST Live (${t}) • Monday–Sunday • 10 AM – 8 PM`;
+        } catch {}
+      };
+      update();
+      setInterval(update, 30000);
+    }
+
+    function initChandelierCanvas() {
+      const canvas = document.getElementById('chandelier-canvas');
+      if (!canvas) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const ctx = canvas.getContext('2d');
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      window.addEventListener(
+        'resize',
+        () => {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        },
+        { passive: true }
+      );
+
+      // Exact 6-color palette motes
+      const colors = ['#A05E32', '#445F46', '#C2B295', '#BD9B62', '#C85799'];
+      const motes = Array.from({ length: 22 }, (_, i) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1 + Math.random() * 1.6,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -0.14 - Math.random() * 0.22,
+        color: colors[i % colors.length],
+        alpha: 0.24 + Math.random() * 0.38
+      }));
+
+      const bursts = [];
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('button, a')) return;
+        for (let i = 0; i < 14; i++) {
+          const ang = (Math.PI * 2 * i) / 14;
+          const spd = 1.4 + Math.random() * 2.5;
+          bursts.push({
+            x: e.clientX,
+            y: e.clientY,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 1.5 + Math.random() * 1.8,
+            life: 1,
+            color: colors[i % colors.length]
+          });
+        }
+      });
+
+      function renderFrame() {
+        ctx.clearRect(0, 0, w, h);
+        for (const m of motes) {
+          m.x += m.vx;
+          m.y += m.vy;
+          if (m.y < -10) m.y = h + 10;
+          if (m.x < -10) m.x = w + 10;
+          if (m.x > w + 10) m.x = -10;
+          ctx.globalAlpha = m.alpha;
+          ctx.fillStyle = m.color;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.life -= 0.03;
+          if (b.life <= 0) {
+            bursts.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = b.life;
+          ctx.fillStyle = b.color;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(renderFrame);
+      }
+      requestAnimationFrame(renderFrame);
+    }
+
+    function initScrollAndMotion() {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const beam = document.getElementById('top-tracing-beam');
+      const spine = document.getElementById('right-scroll-spine');
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          const top = window.scrollY;
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = max > 0 ? Math.min(100, Math.max(0, (top / max) * 100)) : 0;
+          if (beam) beam.style.width = `${pct}%`;
+          if (spine) spine.style.height = `${pct}%`;
+        },
+        { passive: true }
+      );
+
+      document.addEventListener('mousemove', (e) => {
+        document.querySelectorAll('.spotlight-card').forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add('is-visible');
+              obs.unobserve(en.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal-up').forEach((el) => obs.observe(el));
+
+      if (!reduced) {
+        document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+          btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.2;
+            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.2;
+            btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+          });
+          btn.addEventListener('mouseleave', () => {
+            btn.style.transform = 'translate3d(0, 0, 0)';
+          });
+        });
+
+        if (window.gsap && window.ScrollTrigger) {
+          gsap.registerPlugin(ScrollTrigger);
+          const slowCol = document.querySelector('[data-parallax-col="slow"]');
+          const fastCol = document.querySelector('[data-parallax-col="fast"]');
+          if (slowCol && fastCol && window.innerWidth >= 768) {
+            gsap.fromTo(
+              slowCol,
+              { y: 20 },
+              {
+                y: -20,
+                ease: 'none',
+                scrollTrigger: { trigger: '#our-glimpse', start: 'top bottom', end: 'bottom top', scrub: 0.8 }
+              }
+            );
+            gsap.fromTo(
+              fastCol,
+              { y: -16 },
+              {
+                y: 24,
+                ease: 'none',
+                scrollTrigger: { trigger: '#our-glimpse', start: 'top bottom', end: 'bottom top', scrub: 0.8 }
+              }
+            );
+          }
+
+          const heroFloat = document.getElementById('hero-reception-float');
+          if (heroFloat) {
+            gsap.to(heroFloat, {
+              yPercent: -20,
+              ease: 'none',
+              scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: 0.6 }
+            });
+          }
+        }
+      }
+    }
+
+    // 9. EdgeBlurCarousel Engine for "Our Glimpse" Interior Gallery
+    function initHeadmastersEdgeCarousel() {
+      const root = document.getElementById('headmastersEdgeCarousel');
+      const viewport = document.getElementById('hmCarouselViewport');
+      const track = document.getElementById('hmCarouselTrack');
+      const dotsWrap = document.getElementById('hmCarouselDots');
+      const prevBtn = document.getElementById('hmCarouselPrev');
+      const nextBtn = document.getElementById('hmCarouselNext');
+      const captionWrap = document.getElementById('hmCarouselCaptionWrap');
+      const tagEl = document.getElementById('hmCarouselTag');
+      const titleEl = document.getElementById('hmCarouselTitle');
+      const inspectBtn = document.getElementById('hmCarouselInspectBtn');
+      if (!root || !viewport || !track) return;
+
+      const SLIDES = [
+        {
+          src: 'Screenshot 2026-12-15 215506.jpg',
+          fallback: 'Screenshot 2026-12-15 215831.jpg',
+          tag: 'Zone 01 • Signature Reception',
+          title: 'Cognac Walnut Slats, 3D Brass Letters & Emerald Velvet',
+          zoneIdx: 0
+        },
+        {
+          src: 'Screenshot 2026-12-15 215737.jpg',
+          fallback: 'Screenshot 2026-12-15 220046.jpg',
+          tag: 'Zone 04 • Couture Hair Gallery',
+          title: 'Illuminated Gold Capsule Mirrors & International Brand Bar',
+          zoneIdx: 3
+        },
+        {
+          src: 'Screenshot 2026-12-15 215831.jpg',
+          fallback: 'Screenshot 2026-12-15 215506.jpg',
+          tag: 'Zone 02 • Chandelier Atrium',
+          title: 'Fluted Alabaster Desk & Crystal Chandelier Lobby',
+          zoneIdx: 1
+        },
+        {
+          src: 'Screenshot 2026-12-15 220035.jpg',
+          fallback: 'Screenshot 2026-12-15 220046.jpg',
+          tag: 'Couture Bridal Suite',
+          title: 'VIP Bridal Vanity & Mauve Velvet Lounge',
+          href: '#services-offered'
+        },
+        {
+          src: 'Screenshot 2026-12-15 220028.jpg',
+          fallback: 'Screenshot 2026-12-15 215737.jpg',
+          tag: 'Zone 05 • Hair Spa & Color',
+          title: 'Marble Aisle & pH Laboratories Backwash Bar',
+          zoneIdx: 4
+        },
+        {
+          src: 'Screenshot 2026-12-15 220046.jpg',
+          fallback: 'Screenshot 2026-12-15 215737.jpg',
+          tag: 'Zone 06 • Grand Styling Island',
+          title: 'Crystal Chandeliers & Brass Halo Ring Mirrors',
+          zoneIdx: 5
+        },
+        {
+          src: 'Screenshot 2026-12-15 215842.jpg',
+          fallback: 'Screenshot 2026-12-15 220046.jpg',
+          tag: 'Zone 03 • Men’s Grooming & Styling',
+          title: 'Hydraulic Grooming Chairs & Gold Floating Canopy',
+          zoneIdx: 2
+        },
+        {
+          src: 'Screenshot 2026-12-15 215519.jpg',
+          fallback: 'Screenshot 2026-12-15 215546.jpg',
+          tag: 'Zone 07 • European Hygiene Standards',
+          title: 'Derma-Certified Medi-Aesthetics & Clinical Facial Suite',
+          zoneIdx: 6
+        },
+        {
+          src: 'Screenshot 2026-12-15 215546.jpg',
+          fallback: 'Screenshot 2026-12-15 215506.jpg',
+          tag: '15+ International Academies',
+          title: 'Practical Classroom Theory & Live Salon Mentorship',
+          href: '#academy-hub'
+        }
+      ];
+
+      const total = SLIDES.length;
+      let virtualIndex = 0;
+      let smoothPos = 0;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartPos = 0;
+      let dragMoved = false;
+      let isHovered = false;
+      let lastAutoTick = performance.now();
+      const AUTOPLAY_MS = 3200;
+
+      // Build Slide Cards
+      const cardEls = SLIDES.map((s, idx) => {
+        const card = document.createElement('div');
+        card.className =
+          'absolute top-1/2 left-1/2 rounded-3xl overflow-hidden border-2 border-antiqueBrass/65 shadow-2xl bg-espressoUmber will-change-transform';
+        card.style.width = 'clamp(250px, 42vw, 490px)';
+        card.style.height = '84%';
+        card.innerHTML = `
+          <img
+            src="${s.src}"
+            alt="${s.title}"
+            draggable="false"
+            onerror="handleRealPhotoFallback(this, '${s.fallback}', '${s.tag}')"
+            class="w-full h-full object-cover pointer-events-none"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-deepUmber/85 via-deepUmber/10 to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-5 left-5 right-5 text-warmAlabaster pointer-events-none">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-antiqueBrass block">${s.tag}</span>
+            <p class="font-editorial text-sm sm:text-base font-bold truncate">${s.title}</p>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          if (dragMoved) return;
+          const activeMod = ((virtualIndex % total) + total) % total;
+          if (idx !== activeMod) {
+            goToSlide(idx);
+          } else if (typeof s.zoneIdx === 'number') {
+            inspectInteriorZone(s.zoneIdx);
+          } else if (s.href) {
+            document.querySelector(s.href)?.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+        track.appendChild(card);
+        return card;
+      });
+
+      function renderDots(activeMod) {
+        if (!dotsWrap) return;
+        dotsWrap.innerHTML = SLIDES.map(
+          (_, i) => `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${i === activeMod}"
+            aria-label="Slide ${i + 1}"
+            data-slide-dot="${i}"
+            class="h-2 rounded-full overflow-hidden transition-all duration-300 ${
+              i === activeMod ? 'w-8 bg-antiqueBrass/30' : 'w-2 bg-antiqueBrass/35 hover:bg-antiqueBrass/60'
+            }"
+          >
+            ${i === activeMod ? '<span class="dot-progress-bar block h-full w-full bg-cognacWalnut dark:bg-antiqueBrass"></span>' : ''}
+          </button>
+        `
+        ).join('');
+      }
+
+      dotsWrap?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-slide-dot]');
+        if (!btn) return;
+        goToSlide(Number(btn.dataset.slideDot));
+      });
+
+      function updateCaption(activeMod) {
+        const s = SLIDES[activeMod];
+        if (!s) return;
+        if (captionWrap) {
+          captionWrap.classList.add('is-swapping');
+          setTimeout(() => {
+            if (tagEl) tagEl.textContent = s.tag;
+            if (titleEl) titleEl.textContent = s.title;
+            captionWrap.classList.remove('is-swapping');
+          }, 140);
+        }
+        if (inspectBtn) {
+          inspectBtn.textContent = typeof s.zoneIdx === 'number' ? 'Inspect Space Specs' : 'Explore Section';
+          inspectBtn.onclick = () => {
+            if (typeof s.zoneIdx === 'number') {
+              inspectInteriorZone(s.zoneIdx);
+            } else if (s.href) {
+              document.querySelector(s.href)?.scrollIntoView({ behavior: 'smooth' });
+            }
+          };
+        }
+        renderDots(activeMod);
+      }
+
+      function goToSlide(targetMod) {
+        const currentMod = ((virtualIndex % total) + total) % total;
+        let diff = targetMod - currentMod;
+        if (diff > total / 2) diff -= total;
+        if (diff < -total / 2) diff += total;
+        virtualIndex += diff;
+        lastAutoTick = performance.now();
+        updateCaption(((virtualIndex % total) + total) % total);
+      }
+
+      function stepSlide(delta) {
+        virtualIndex += delta;
+        lastAutoTick = performance.now();
+        updateCaption(((virtualIndex % total) + total) % total);
+      }
+
+      prevBtn?.addEventListener('click', () => stepSlide(-1));
+      nextBtn?.addEventListener('click', () => stepSlide(1));
+
+      root.addEventListener('mouseenter', () => {
+        isHovered = true;
+      });
+      root.addEventListener('mouseleave', () => {
+        isHovered = false;
+        lastAutoTick = performance.now();
+      });
+      root.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepSlide(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepSlide(1);
+        }
+      });
+
+      viewport.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        isDragging = true;
+        dragMoved = false;
+        dragStartX = e.clientX;
+        dragStartPos = smoothPos;
+        viewport.setPointerCapture(e.pointerId);
+      });
+
+      viewport.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 6) dragMoved = true;
+        const stepPx = Math.max(240, viewport.clientWidth * 0.42);
+        smoothPos = dragStartPos - dx / stepPx;
+      });
+
+      function endDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        try {
+          viewport.releasePointerCapture(e.pointerId);
+        } catch {}
+        virtualIndex = Math.round(smoothPos);
+        lastAutoTick = performance.now();
+        updateCaption(((virtualIndex % total) + total) % total);
+      }
+
+      viewport.addEventListener('pointerup', endDrag);
+      viewport.addEventListener('pointercancel', endDrag);
+
+      updateCaption(0);
+
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function animateCarousel(now) {
+        if (!reduced && !isDragging && !isHovered && now - lastAutoTick >= AUTOPLAY_MS) {
+          stepSlide(1);
+        }
+
+        if (!isDragging) {
+          smoothPos += (virtualIndex - smoothPos) * 0.14;
+        }
+
+        const spacing = Math.min(460, Math.max(230, viewport.clientWidth * 0.42));
+
+        for (let i = 0; i < total; i++) {
+          let offset = (i - smoothPos) % total;
+          if (offset > total / 2) offset -= total;
+          if (offset < -total / 2) offset += total;
+
+          const absOff = Math.abs(offset);
+          const card = cardEls[i];
+
+          if (absOff > 2.4) {
+            card.style.opacity = '0';
+            card.style.pointerEvents = 'none';
+            continue;
+          }
+
+          const translateX = offset * spacing;
+          const scale = Math.max(0.76, 1 - absOff * 0.14);
+          const blurPx = Math.min(7, absOff * 3.4);
+          const opacity = Math.max(0.32, 1 - absOff * 0.34);
+          const zIndex = Math.round(20 - absOff * 5);
+
+          card.style.transform = `translate3d(calc(-50% + ${translateX}px), -50%, 0) scale(${scale})`;
+          card.style.filter = absOff > 0.05 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
+          card.style.opacity = opacity.toFixed(3);
+          card.style.zIndex = String(zIndex);
+          card.style.pointerEvents = 'auto';
+        }
+
+        requestAnimationFrame(animateCarousel);
+      }
+
+      requestAnimationFrame(animateCarousel);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncThemeButtonLabel();
+      initHeadmastersEdgeCarousel();
+      renderServicesGrid();
+      renderBridalRituals();
+      renderAllCitiesPills();
+      renderBranchDirectory();
+      verifyAcademyCertificate();
+      renderBookingOfferings();
+      const dateInput = document.getElementById('booking-date-input');
+      if (dateInput) {
+        const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+        dateInput.value = tomorrow;
+        dateInput.min = new Date().toISOString().split('T')[0];
+      }
+      saveHmBookings(getSavedHmBookings());
+      initISTClock();
+      initChandelierCanvas();
+      initScrollAndMotion();
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
