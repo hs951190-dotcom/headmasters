@@ -806,7 +806,7 @@
             aria-roledescription="carousel"
             aria-label="Headmasters Salon & Academy Interior Gallery"
             class="relative w-full mx-auto overflow-hidden select-none rounded-3xl border border-antiqueBrass/45 shadow-2xl bg-espressoUmber/20 dark:bg-velvetUmber/70 focus:outline-none focus:ring-2 focus:ring-antiqueBrass"
-            style="height: clamp(320px, 44vw, 460px); --autoplay-ms: 3200ms;"
+            style="height: clamp(340px, 46vw, 500px); --autoplay-ms: 3300ms;"
           >
             <!-- Interactive Draggable Track -->
             <div id="hmCarouselViewport" class="absolute inset-0 cursor-grab active:cursor-grabbing touch-pan-y">
@@ -2695,7 +2695,7 @@
       });
     }
 
-    // 9. Toast Helper, IST Clock, Canvas Sparkles & GSAP Scroll Choreography
+    // 9. Toast Helper, IST Clock & Ambient Chandelier Sparkle Canvas
     let toastTimeout;
     function showToast(msg) {
       const pill = document.getElementById('toast-pill');
@@ -2732,6 +2732,7 @@
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
       const ctx = canvas.getContext('2d');
+      if (!ctx) return;
       let w = (canvas.width = window.innerWidth);
       let h = (canvas.height = window.innerHeight);
 
@@ -2744,54 +2745,60 @@
         { passive: true }
       );
 
-      const colors = ['#A05E32', '#445F46', '#C2B295', '#BD9B62', '#C85799'];
-      const motes = Array.from({ length: 22 }, (_, i) => ({
+      const palette = ['#BD9B62', '#C2B295', '#C85799', '#A05E32'];
+      const motes = Array.from({ length: 24 }, (_, i) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: 1 + Math.random() * 1.6,
+        r: 1 + Math.random() * 1.8,
         vx: (Math.random() - 0.5) * 0.25,
         vy: -0.14 - Math.random() * 0.22,
-        color: colors[i % colors.length],
-        alpha: 0.24 + Math.random() * 0.38
+        color: palette[i % palette.length],
+        alpha: 0.2 + Math.random() * 0.42
       }));
 
       const bursts = [];
+
       document.addEventListener('click', (e) => {
         if (!e.target.closest('button, a')) return;
         for (let i = 0; i < 14; i++) {
-          const ang = (Math.PI * 2 * i) / 14;
-          const spd = 1.4 + Math.random() * 2.5;
+          const angle = (Math.PI * 2 * i) / 14 + Math.random() * 0.3;
+          const speed = 1.3 + Math.random() * 2.4;
           bursts.push({
             x: e.clientX,
             y: e.clientY,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
             r: 1.5 + Math.random() * 1.8,
             life: 1,
-            color: colors[i % colors.length]
+            color: palette[i % palette.length]
           });
         }
       });
 
-      function renderFrame() {
+      function tick() {
         ctx.clearRect(0, 0, w, h);
-        for (const m of motes) {
+
+        for (let i = 0; i < motes.length; i++) {
+          const m = motes[i];
           m.x += m.vx;
           m.y += m.vy;
           if (m.y < -10) m.y = h + 10;
           if (m.x < -10) m.x = w + 10;
           if (m.x > w + 10) m.x = -10;
+
           ctx.globalAlpha = m.alpha;
           ctx.fillStyle = m.color;
           ctx.beginPath();
           ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
           ctx.fill();
         }
+
         for (let i = bursts.length - 1; i >= 0; i--) {
           const b = bursts[i];
           b.x += b.vx;
           b.y += b.vy;
-          b.life -= 0.03;
+          b.vy += 0.04;
+          b.life -= 0.028;
           if (b.life <= 0) {
             bursts.splice(i, 1);
             continue;
@@ -2802,29 +2809,37 @@
           ctx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2);
           ctx.fill();
         }
+
         ctx.globalAlpha = 1;
-        requestAnimationFrame(renderFrame);
+        requestAnimationFrame(tick);
       }
-      requestAnimationFrame(renderFrame);
+
+      requestAnimationFrame(tick);
     }
 
+    // 10. Scroll Progress Tracing Beam, Spotlight Cards, Magnetic Buttons & GSAP ScrollTrigger
     function initScrollAndMotion() {
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const beam = document.getElementById('top-tracing-beam');
-      const spine = document.getElementById('right-scroll-spine');
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const topBeam = document.getElementById('top-tracing-beam');
+      const rightSpine = document.getElementById('right-scroll-spine');
+      const heroArch = document.getElementById('hero-arch-card');
 
       window.addEventListener(
         'scroll',
         () => {
-          const top = window.scrollY;
-          const max = document.documentElement.scrollHeight - window.innerHeight;
-          const pct = max > 0 ? Math.min(100, Math.max(0, (top / max) * 100)) : 0;
-          if (beam) beam.style.width = `${pct}%`;
-          if (spine) spine.style.height = `${pct}%`;
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          if (topBeam) topBeam.style.width = `${pct}%`;
+          if (rightSpine) rightSpine.style.height = `${pct}%`;
+          if (!reducedMotion && heroArch && scrollTop < 780) {
+            heroArch.style.transform = `translateY(${scrollTop * 0.045}px)`;
+          }
         },
         { passive: true }
       );
 
+      // Mouse-following Spotlight on Cards
       document.addEventListener('mousemove', (e) => {
         document.querySelectorAll('.spotlight-card').forEach((card) => {
           const rect = card.getBoundingClientRect();
@@ -2833,26 +2848,27 @@
         });
       });
 
-      const obs = new IntersectionObserver(
+      // Reveal-up IntersectionObserver
+      const observer = new IntersectionObserver(
         (entries) => {
-          entries.forEach((en) => {
-            if (en.isIntersecting) {
-              en.target.classList.add('is-visible');
-              obs.unobserve(en.target);
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
             }
           });
         },
         { threshold: 0.1 }
       );
-      document.querySelectorAll('.reveal-up').forEach((el) => obs.observe(el));
+      document.querySelectorAll('.reveal-up').forEach((el) => observer.observe(el));
 
-      if (!reduced) {
-        // Magnetic Pull on Primary Buttons
+      if (!reducedMotion) {
+        // Magnetic Pull on Primary CTAs
         document.querySelectorAll('.magnetic-btn').forEach((btn) => {
           btn.addEventListener('mousemove', (e) => {
             const rect = btn.getBoundingClientRect();
-            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
-            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.2;
+            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.2;
             btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
           });
           btn.addEventListener('mouseleave', () => {
@@ -2860,120 +2876,65 @@
           });
         });
 
-        // Subtle 3D Perspective Tilt on Interior Cards
+        // Subtle 3D Tilt on Photo Cards
         document.querySelectorAll('.tilt-card').forEach((card) => {
           card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
-            const nx = (e.clientX - rect.left) / rect.width - 0.5;
-            const ny = (e.clientY - rect.top) / rect.height - 0.5;
-            card.style.transform = `perspective(950px) rotateY(${(nx * 5).toFixed(2)}deg) rotateX(${(-ny * 5).toFixed(2)}deg)`;
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
           });
           card.addEventListener('mouseleave', () => {
-            card.style.transform = 'perspective(950px) rotateY(0deg) rotateX(0deg)';
+            card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
           });
         });
+      }
 
-        if (window.gsap) {
-          // Hero Stagger Entrance
+      if (!reducedMotion && window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.fromTo(
+          '.hero-stagger',
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.65, stagger: 0.08, ease: 'power3.out' }
+        );
+
+        const slowCol = document.querySelector('[data-parallax-col="slow"]');
+        const fastCol = document.querySelector('[data-parallax-col="fast"]');
+        if (slowCol && fastCol && window.innerWidth >= 768) {
           gsap.fromTo(
-            '.hero-stagger',
-            { opacity: 0, y: 24 },
-            { opacity: 1, y: 0, duration: 0.85, stagger: 0.1, ease: 'power3.out', clearProps: 'transform' }
-          );
-
-          if (window.ScrollTrigger) {
-            gsap.registerPlugin(ScrollTrigger);
-
-            // Scrubbed Asymmetrical Parallax Columns in "Our Glimpse"
-            const slowCol = document.querySelector('[data-parallax-col="slow"]');
-            const fastCol = document.querySelector('[data-parallax-col="fast"]');
-            if (slowCol && fastCol && window.innerWidth >= 768) {
-              gsap.fromTo(
-                slowCol,
-                { y: 22 },
-                {
-                  y: -22,
-                  ease: 'none',
-                  scrollTrigger: { trigger: '#our-glimpse', start: 'top bottom', end: 'bottom top', scrub: 0.85 }
-                }
-              );
-              gsap.fromTo(
-                fastCol,
-                { y: -18 },
-                {
-                  y: 26,
-                  ease: 'none',
-                  scrollTrigger: { trigger: '#our-glimpse', start: 'top bottom', end: 'bottom top', scrub: 0.85 }
-                }
-              );
-            }
-
-            // Hero Floating Card Scrubbed Depth
-            const heroFloat = document.getElementById('hero-reception-float');
-            if (heroFloat) {
-              gsap.to(heroFloat, {
-                yPercent: -22,
-                ease: 'none',
-                scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: 0.65 }
-              });
-            }
-
-            // Smooth Staggered Scroll Reveals on Section Cards
-            const cardGroups = [
-              '#services-cards-grid article',
-              '#franchise-hub article',
-              '#branch-cards-grid article',
-              '#testimonials-section article'
-            ];
-            cardGroups.forEach((selector) => {
-              const items = gsap.utils.toArray(selector);
-              if (items.length) {
-                gsap.fromTo(
-                  items,
-                  { opacity: 0, y: 26, scale: 0.975 },
-                  {
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    duration: 0.7,
-                    stagger: 0.08,
-                    ease: 'power3.out',
-                    clearProps: 'transform',
-                    scrollTrigger: {
-                      trigger: items[0].parentElement,
-                      start: 'top 86%',
-                      once: true
-                    }
-                  }
-                );
+            slowCol,
+            { y: 22 },
+            {
+              y: -22,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#our-glimpse',
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.8
               }
-            });
-
-            // Smooth Section Heading Reveal Choreography
-            gsap.utils.toArray('main section h2').forEach((heading) => {
-              gsap.fromTo(
-                heading,
-                { opacity: 0, y: 18 },
-                {
-                  opacity: 1,
-                  y: 0,
-                  duration: 0.75,
-                  ease: 'power3.out',
-                  clearProps: 'transform',
-                  scrollTrigger: {
-                    trigger: heading,
-                    start: 'top 88%',
-                    once: true
-                  }
-                }
-              );
-            });
-          }
+            }
+          );
+          gsap.fromTo(
+            fastCol,
+            { y: -16 },
+            {
+              y: 26,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#our-glimpse',
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.8
+              }
+            }
+          );
         }
       }
     }
 
-    // 10. WebGL Curved-Lens EdgeBlurCarousel for "Our Glimpse" Interior Gallery
+    // 11. Cycloto-Engineered Single-Pass Liquid EdgeBlurCarousel for "Our Glimpse" Interior Gallery
     function initHeadmastersEdgeCarousel() {
       const root = document.getElementById('headmastersEdgeCarousel');
       const viewport = document.getElementById('hmCarouselViewport');
@@ -3054,16 +3015,71 @@
         }
       ];
 
-      const total = SLIDES.length;
-      let virtualIndex = 0;
-      let smoothPos = 0;
+      // Cycloto EdgeBlurCarousel configuration tuned for Headmasters editorial photography
+      const CFG = {
+        visible: 3,
+        mobileVisible: 1.38,
+        gap: 44,
+        ratio: 1.18,
+        radius: 20,
+        blur: 20,
+        stretch: 58,
+        smear: 58,
+        rainbow: 68,
+        wobble: 22,
+        fade: 7,
+        fadeY: 12,
+        reflection: true,
+        intervalSec: 2.2,
+        durationSec: 1.1
+      };
+
+      const count = SLIDES.length;
+      const mod = (n, m) => ((n % m) + m) % m;
+      const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+      // cubic-bezier(0.65, 0, 0.35, 1) slide curve from Cycloto EdgeBlurCarousel
+      function makeBezier(x1, y1, x2, y2) {
+        const bx = (t) => 3 * x1 * t * (1 - t) ** 2 + 3 * x2 * t * t * (1 - t) + t ** 3;
+        const by = (t) => 3 * y1 * t * (1 - t) ** 2 + 3 * y2 * t * t * (1 - t) + t ** 3;
+        return (x) => {
+          if (x <= 0) return 0;
+          if (x >= 1) return 1;
+          let lo = 0;
+          let hi = 1;
+          let t = x;
+          for (let i = 0; i < 20; i++) {
+            t = (lo + hi) / 2;
+            if (bx(t) < x) lo = t;
+            else hi = t;
+          }
+          return by(t);
+        };
+      }
+      const ease = makeBezier(0.65, 0, 0.35, 1);
+
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let pos = 0;
+      let targetPos = 0;
+      let tweenRaf = 0;
+      let activeIdx = 0;
       let isDragging = false;
       let dragStartX = 0;
       let dragStartPos = 0;
       let dragMoved = false;
       let isHovered = false;
-      let lastAutoTick = performance.now();
-      const AUTOPLAY_MS = 3200;
+      let inView = true;
+      let useCssFallback = false;
+      let dirty = true;
+      let autoTimer = null;
+
+      if (typeof IntersectionObserver !== 'undefined') {
+        const io = new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting;
+          scheduleAutoplay();
+        }, { threshold: 0.05 });
+        io.observe(root);
+      }
 
       function renderDots(activeMod) {
         if (!dotsWrap) return;
@@ -3088,7 +3104,12 @@
       dotsWrap?.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-slide-dot]');
         if (!btn) return;
-        goToSlide(Number(btn.dataset.slideDot));
+        const targetMod = Number(btn.dataset.slideDot);
+        const currentMod = mod(Math.round(targetPos), count);
+        let diff = targetMod - currentMod;
+        if (diff > count / 2) diff -= count;
+        if (diff < -count / 2) diff += count;
+        goTo(Math.round(targetPos) + diff, true);
       });
 
       function updateCaption(activeMod) {
@@ -3115,48 +3136,101 @@
         renderDots(activeMod);
       }
 
-      function goToSlide(targetMod) {
-        const currentMod = ((virtualIndex % total) + total) % total;
-        let diff = targetMod - currentMod;
-        if (diff > total / 2) diff -= total;
-        if (diff < -total / 2) diff += total;
-        virtualIndex += diff;
-        lastAutoTick = performance.now();
-        updateCaption(((virtualIndex % total) + total) % total);
+      function setPos(v) {
+        pos = v;
+        dirty = true;
+        const a = mod(Math.round(v), count);
+        if (a !== activeIdx) {
+          activeIdx = a;
+          updateCaption(a);
+        }
+        if (useCssFallback) renderCssFallback();
       }
 
-      function stepSlide(delta) {
-        virtualIndex += delta;
-        lastAutoTick = performance.now();
-        updateCaption(((virtualIndex % total) + total) % total);
+      function stopTween() {
+        if (tweenRaf) cancelAnimationFrame(tweenRaf);
+        tweenRaf = 0;
       }
 
-      prevBtn?.addEventListener('click', () => stepSlide(-1));
-      nextBtn?.addEventListener('click', () => stepSlide(1));
+      function goTo(to, fast) {
+        targetPos = to;
+        scheduleAutoplay();
+        stopTween();
+        if (reduced) {
+          setPos(to);
+          return;
+        }
+        const from = pos;
+        const ms = (fast ? Math.min(CFG.durationSec, 0.6) : CFG.durationSec) * 1000;
+        const t0 = performance.now();
+        const stepTween = (now) => {
+          const t = ms > 0 ? clamp((now - t0) / ms, 0, 1) : 1;
+          setPos(from + (to - from) * ease(t));
+          tweenRaf = t < 1 ? requestAnimationFrame(stepTween) : 0;
+        };
+        tweenRaf = requestAnimationFrame(stepTween);
+      }
+
+      const go = (delta) => goTo(Math.round(targetPos) + delta, false);
+
+      function scheduleAutoplay() {
+        if (autoTimer) clearTimeout(autoTimer);
+        if (reduced || !inView || isDragging || isHovered || count <= 1) return;
+        autoTimer = setTimeout(() => {
+          go(1);
+        }, (CFG.intervalSec + CFG.durationSec) * 1000);
+      }
+
+      prevBtn?.addEventListener('click', () => go(-1));
+      nextBtn?.addEventListener('click', () => go(1));
 
       root.addEventListener('mouseenter', () => {
         isHovered = true;
+        scheduleAutoplay();
       });
       root.addEventListener('mouseleave', () => {
         isHovered = false;
-        lastAutoTick = performance.now();
+        scheduleAutoplay();
       });
       root.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowLeft') {
           e.preventDefault();
-          stepSlide(-1);
+          go(-1);
         } else if (e.key === 'ArrowRight') {
           e.preventDefault();
-          stepSlide(1);
+          go(1);
         }
       });
 
+      function getLayoutMetrics() {
+        const rect = root.getBoundingClientRect();
+        const w = Math.max(300, rect.width || 1100);
+        const h = Math.max(260, rect.height || 440);
+        const small = w < 810;
+        const shown = Math.max(1, small ? CFG.mobileVisible : CFG.visible);
+        const g = small ? Math.round(CFG.gap * 0.5) : CFG.gap;
+        let cardW = w / shown - g;
+        let cardH = cardW / CFG.ratio;
+        const maxH = h * (CFG.reflection ? 0.68 : 0.76);
+        if (cardH > maxH) {
+          cardH = maxH;
+          cardW = cardH * CFG.ratio;
+        }
+        cardW = Math.max(80, cardW);
+        cardH = Math.max(80, cardH);
+        const step = cardW + g;
+        const half = w / 2;
+        return { w, h, cardW, cardH, step, half };
+      }
+
       viewport.addEventListener('pointerdown', (e) => {
         if (e.target.closest('button')) return;
+        stopTween();
         isDragging = true;
         dragMoved = false;
         dragStartX = e.clientX;
-        dragStartPos = smoothPos;
+        dragStartPos = pos;
+        scheduleAutoplay();
         viewport.setPointerCapture(e.pointerId);
       });
 
@@ -3164,8 +3238,8 @@
         if (!isDragging) return;
         const dx = e.clientX - dragStartX;
         if (Math.abs(dx) > 6) dragMoved = true;
-        const stepPx = Math.max(240, viewport.clientWidth * 0.42);
-        smoothPos = dragStartPos - dx / stepPx;
+        const { step } = getLayoutMetrics();
+        setPos(dragStartPos - dx / Math.max(120, step));
       });
 
       function endDrag(e) {
@@ -3174,9 +3248,7 @@
         try {
           viewport.releasePointerCapture(e.pointerId);
         } catch {}
-        virtualIndex = Math.round(smoothPos);
-        lastAutoTick = performance.now();
-        updateCaption(((virtualIndex % total) + total) % total);
+        goTo(Math.round(pos), true);
       }
 
       viewport.addEventListener('pointerup', endDrag);
@@ -3184,8 +3256,7 @@
 
       viewport.addEventListener('click', () => {
         if (dragMoved) return;
-        const activeMod = ((virtualIndex % total) + total) % total;
-        const s = SLIDES[activeMod];
+        const s = SLIDES[activeIdx];
         if (!s) return;
         if (typeof s.zoneIdx === 'number') {
           inspectInteriorZone(s.zoneIdx);
@@ -3194,193 +3265,318 @@
         }
       });
 
-      updateCaption(0);
-
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const gl = canvas ? canvas.getContext('webgl', { alpha: true, antialias: true }) : null;
-
-      if (!gl) {
+      // Graceful Blurred-Edge CSS Fallback (used if WebGL is disabled or file:// CORS blocks texImage2D)
+      let fallbackCards = [];
+      function activateCssFallback() {
+        if (useCssFallback) return;
+        useCssFallback = true;
         if (canvas) canvas.classList.add('hidden');
-        if (fallback) {
-          fallback.classList.remove('hidden');
-          fallback.classList.add('flex', 'items-center', 'justify-center');
+        if (!fallback) return;
+        fallback.classList.remove('hidden');
+        fallback.innerHTML = '';
+        fallbackCards = SLIDES.map((s) => {
+          const card = document.createElement('div');
+          card.className = 'absolute top-1/2 left-1/2 overflow-hidden border border-antiqueBrass/50 shadow-2xl will-change-transform';
+          card.style.borderRadius = `${CFG.radius}px`;
           const img = document.createElement('img');
+          img.src = s.src;
+          img.alt = s.title;
           img.className = 'w-full h-full object-cover';
-          fallback.appendChild(img);
-          const syncFallback = () => {
-            const activeMod = ((Math.round(smoothPos) % total) + total) % total;
-            const s = SLIDES[activeMod];
-            if (s && img.dataset.src !== s.src) {
-              img.dataset.src = s.src;
-              img.src = s.src;
-              img.alt = s.title;
-            }
-          };
-          syncFallback();
-          const loopFb = (now) => {
-            if (!reduced && !isDragging && !isHovered && now - lastAutoTick >= AUTOPLAY_MS) stepSlide(1);
-            if (!isDragging) smoothPos += (virtualIndex - smoothPos) * 0.14;
-            syncFallback();
-            requestAnimationFrame(loopFb);
-          };
-          requestAnimationFrame(loopFb);
+          img.onerror = () => handleRealPhotoFallback(img, s.fallback, s.title);
+          card.appendChild(img);
+          fallback.appendChild(card);
+          return card;
+        });
+        renderCssFallback();
+      }
+
+      function renderCssFallback() {
+        if (!fallbackCards.length) return;
+        const { cardW, cardH, step, half } = getLayoutMetrics();
+        const yOff = CFG.reflection ? -cardH * 0.08 : 0;
+        fallbackCards.forEach((card, i) => {
+          let offset = (i - pos) % count;
+          if (offset > count / 2) offset -= count;
+          if (offset < -count / 2) offset += count;
+          const x = offset * step;
+          const edgeRatio = clamp(Math.abs(x) / Math.max(1, half), 0, 1.3);
+          const edge = Math.max(0, (edgeRatio - 0.35) / 0.65);
+          const flareY = 1 + (CFG.stretch / 100) * edge * edge * 0.42;
+          const smearX = 1 + (CFG.smear / 100) * edge * edge * 0.22;
+          const blurPx = Math.min(24, edge * edge * CFG.blur * 0.9);
+          const opacity = clamp(1 - Math.max(0, edgeRatio - 0.65) * 1.4, 0, 1);
+
+          card.style.width = `${cardW}px`;
+          card.style.height = `${cardH}px`;
+          card.style.opacity = opacity.toFixed(3);
+          card.style.zIndex = String(Math.round(50 - Math.abs(offset) * 10));
+          card.style.filter = blurPx > 0.2 ? `blur(${blurPx.toFixed(1)}px)` : 'none';
+          card.style.transform = `translate3d(${(x - cardW / 2).toFixed(1)}px, ${(yOff - cardH / 2).toFixed(1)}px, 0) scale(${smearX.toFixed(3)}, ${flareY.toFixed(3)})`;
+        });
+      }
+
+      updateCaption(0);
+      scheduleAutoplay();
+
+      // Single-Pass WebGL Shader (Exact Cycloto Liquid Smear, Flare, Rainbow & Reflection)
+      const VERT = 'attribute vec2 aPos; void main() { gl_Position = vec4(aPos, 0.0, 1.0); }';
+      const FRAG = `
+        precision highp float;
+        uniform vec2 uRes; uniform vec2 uCard; uniform vec2 uGrid;
+        uniform float uPos; uniform float uStep; uniform float uRadius; uniform float uCount;
+        uniform float uBlur; uniform float uStretch; uniform float uSmear; uniform float uRainbow;
+        uniform float uFade; uniform float uFadeY; uniform float uReflect; uniform float uRGap; uniform float uTime;
+        uniform float uWobble; uniform float uEdge; uniform float uYOff; uniform float uStart;
+        uniform sampler2D uTex;
+        float box(vec2 p, vec2 b, float r) {
+          vec2 q = abs(p) - b + r;
+          return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
         }
+        vec4 card(vec2 q) {
+          vec2 c = uRes * 0.5;
+          float f = (q.x - c.x) / uStep + uPos;
+          float s = floor(f + 0.5);
+          vec2 l = vec2((f - s) * uStep, q.y - c.y - uYOff);
+          vec2 hb = uCard * 0.5;
+          float a = clamp(0.5 - box(l, hb, uRadius), 0.0, 1.0);
+          if (uReflect > 0.0 && a < 0.01) {
+            float top = hb.y + uRGap;
+            if (l.y > top) {
+              vec2 m = vec2(l.x, 2.0 * hb.y + uRGap - l.y);
+              float t = (l.y - top) / (uCard.y * 0.38);
+              a = clamp(0.5 - box(m, hb, uRadius), 0.0, 1.0) * clamp(1.0 - t, 0.0, 1.0) * 0.24;
+              l = m;
+            }
+          }
+          if (a <= 0.0) return vec4(0.0);
+          float idx = mod(s, uCount);
+          float col = mod(idx, uGrid.x);
+          float row = floor(idx / uGrid.x + 0.001);
+          vec2 uv = clamp(l / uCard + 0.5, 0.002, 0.998);
+          vec3 rgb = texture2D(uTex, (vec2(col, row) + uv) / uGrid).rgb;
+          return vec4(rgb * a, a);
+        }
+        vec2 warp(vec2 d, float k, float e) {
+          float e2 = e * e;
+          float ny = min(abs(d.y) / max(1.0, uCard.y * 0.5), 1.6);
+          float sy = d.y / (1.0 + uStretch * e2 * k * (0.45 + 0.55 * ny));
+          float sx = d.x * (1.0 - uSmear * e2 * k * 0.45);
+          sx += uWobble * e * uCard.x * 0.05 * sin(d.y * 6.0 / uCard.y + uTime * 1.3);
+          sy += uWobble * e * uCard.y * 0.03 * sin(d.x * 4.0 / uCard.x - uTime * 1.1);
+          return uRes * 0.5 + vec2(sx, sy);
+        }
+        void main() {
+          vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+          vec2 d = p - uRes * 0.5;
+          float e = smoothstep(uStart, 1.1, abs(d.x) / uEdge);
+          vec4 col;
+          if (e < 0.003) {
+            col = card(p);
+          } else {
+            vec3 acc = vec3(0.0); vec3 ws = vec3(0.0); float aSum = 0.0;
+            float dir = d.x < 0.0 ? -1.0 : 1.0;
+            for (int i = 0; i < 12; i++) {
+              float t = float(i) / 11.0;
+              float k = 1.0 + (t - 0.5) * uRainbow * 0.9;
+              vec2 j = vec2((t - 0.5) * uBlur * e * 2.0 * dir, (fract(t * 7.13) - 0.5) * uBlur * e * 0.7);
+              vec4 sm = card(warp(d + j, k, e));
+              vec3 w = vec3(1.0 - smoothstep(0.0, 0.55, t), 1.0 - abs(t - 0.5) * 1.8, smoothstep(0.45, 1.0, t));
+              w = mix(vec3(1.0), max(w, 0.0), clamp(uRainbow, 0.0, 1.0));
+              acc += sm.rgb * w; ws += w; aSum += sm.a;
+            }
+            col = vec4(acc / max(ws, vec3(0.0001)), aSum / 12.0);
+          }
+          float fx = p.x / uRes.x;
+          float fd = max(uFade, 0.0001);
+          float fy = p.y / uRes.y;
+          float fdy = max(uFadeY, 0.0001);
+          col *= smoothstep(0.0, fdy, fy) * smoothstep(0.0, fdy, 1.0 - fy);
+          col *= smoothstep(0.0, fd, fx) * smoothstep(0.0, fd, 1.0 - fx);
+          gl_FragColor = col;
+        }
+      `;
+
+      const gl = canvas ? canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false, alpha: true }) : null;
+      if (!gl) {
+        activateCssFallback();
         return;
       }
 
-      // WebGL Curved-Lens Edge-Blur Carousel Shader
-      const vsSrc = `
-        attribute vec2 aPos;
-        varying vec2 vUv;
-        void main() {
-          vUv = aPos * 0.5 + 0.5;
-          gl_Position = vec4(aPos, 0.0, 1.0);
-        }
-      `;
-      const fsSrc = `
-        precision mediump float;
-        varying vec2 vUv;
-        uniform sampler2D uTex;
-        uniform float uAlpha;
-        uniform float uBlur;
-        uniform float uImgAspect;
-        uniform float uCardAspect;
-        void main() {
-          vec2 uv = vec2(vUv.x, 1.0 - vUv.y);
-          if (uImgAspect > uCardAspect) {
-            float sc = uCardAspect / uImgAspect;
-            uv.x = uv.x * sc + (1.0 - sc) * 0.5;
-          } else {
-            float sc = uImgAspect / uCardAspect;
-            uv.y = uv.y * sc + (1.0 - sc) * 0.5;
-          }
-          vec2 d = abs(vUv - 0.5) * 2.0;
-          float edge = smoothstep(0.55, 1.0, max(d.x, d.y));
-          float rad = (uBlur + edge * 0.012);
-          vec4 col = texture2D(uTex, uv) * 0.4;
-          col += texture2D(uTex, uv + vec2(rad, 0.0)) * 0.15;
-          col += texture2D(uTex, uv - vec2(rad, 0.0)) * 0.15;
-          col += texture2D(uTex, uv + vec2(0.0, rad)) * 0.15;
-          col += texture2D(uTex, uv - vec2(0.0, rad)) * 0.15;
-          vec2 rUv = max(d - vec2(0.88), 0.0);
-          float corner = 1.0 - smoothstep(0.09, 0.12, length(rUv));
-          gl_FragColor = vec4(col.rgb, uAlpha * corner);
-        }
-      `;
-
-      function compileShader(type, src) {
+      const compileSh = (type, src) => {
         const sh = gl.createShader(type);
+        if (!sh) return null;
         gl.shaderSource(sh, src);
         gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+          gl.deleteShader(sh);
+          return null;
+        }
         return sh;
-      }
+      };
 
-      const prog = gl.createProgram();
-      gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vsSrc));
-      gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fsSrc));
+      const vs = compileSh(gl.VERTEX_SHADER, VERT);
+      const fs = compileSh(gl.FRAGMENT_SHADER, FRAG);
+      const prog = vs && fs ? gl.createProgram() : null;
+      if (!vs || !fs || !prog) {
+        activateCssFallback();
+        return;
+      }
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
       gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        activateCssFallback();
+        return;
+      }
       gl.useProgram(prog);
 
       const buf = gl.createBuffer();
+      const tex = gl.createTexture();
       gl.bindBuffer(gl.ARRAY_BUFFER, buf);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-      const aPos = gl.getAttribLocation(prog, 'aPos');
-      gl.enableVertexAttribArray(aPos);
-      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+      const aPosLoc = gl.getAttribLocation(prog, 'aPos');
+      gl.enableVertexAttribArray(aPosLoc);
+      gl.vertexAttribPointer(aPosLoc, 2, gl.FLOAT, false, 0, 0);
 
-      const uTex = gl.getUniformLocation(prog, 'uTex');
-      const uAlpha = gl.getUniformLocation(prog, 'uAlpha');
-      const uBlur = gl.getUniformLocation(prog, 'uBlur');
-      const uImgAspect = gl.getUniformLocation(prog, 'uImgAspect');
-      const uCardAspect = gl.getUniformLocation(prog, 'uCardAspect');
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
 
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-
-      const textures = SLIDES.map((s) => {
-        const tex = gl.createTexture();
-        gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([45, 34, 30, 255]));
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-
-        const meta = { tex, aspect: 1.4 };
-        const img = new Image();
-        img.onload = () => {
-          meta.aspect = img.naturalWidth / Math.max(1, img.naturalHeight);
-          gl.bindTexture(gl.TEXTURE_2D, tex);
-          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-        };
-        img.onerror = () => {
-          if (s.fallback && img.dataset.tried !== '1') {
-            img.dataset.tried = '1';
-            img.src = s.fallback;
-          }
-        };
-        img.src = s.src;
-        return meta;
+      const UNIFORM_NAMES = [
+        'uRes', 'uCard', 'uGrid', 'uPos', 'uStep', 'uRadius', 'uCount', 'uBlur', 'uStretch',
+        'uSmear', 'uRainbow', 'uFade', 'uFadeY', 'uReflect', 'uRGap', 'uTime', 'uWobble', 'uEdge',
+        'uYOff', 'uStart', 'uTex'
+      ];
+      const u = {};
+      UNIFORM_NAMES.forEach((n) => {
+        u[n] = gl.getUniformLocation(prog, n);
       });
 
-      function renderGL(now) {
-        if (!reduced && !isDragging && !isHovered && now - lastAutoTick >= AUTOPLAY_MS) {
-          stepSlide(1);
-        }
-        if (!isDragging) {
-          smoothPos += (virtualIndex - smoothPos) * 0.14;
-        }
+      const maxTex = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE) || 2048);
+      let atlasReady = false;
+      let atlasCols = 3;
+      let atlasRows = 3;
 
-        const dpr = Math.min(2, window.devicePixelRatio || 1);
-        const cw = Math.max(1, Math.floor(viewport.clientWidth * dpr));
-        const ch = Math.max(1, Math.floor(viewport.clientHeight * dpr));
-        if (canvas.width !== cw || canvas.height !== ch) {
-          canvas.width = cw;
-          canvas.height = ch;
-        }
-
-        gl.clearColor(0, 0, 0, 0);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-
-        const cardW = Math.min(cw * 0.56, Math.max(cw * 0.36, 480 * dpr));
-        const cardH = ch * 0.84;
-        const spacing = cardW * 0.92;
-        const order = [];
-
-        for (let i = 0; i < total; i++) {
-          let offset = (i - smoothPos) % total;
-          if (offset > total / 2) offset -= total;
-          if (offset < -total / 2) offset += total;
-          if (Math.abs(offset) <= 2.3) {
-            order.push({ i, offset, absOff: Math.abs(offset) });
-          }
-        }
-        order.sort((a, b) => b.absOff - a.absOff);
-
-        for (const item of order) {
-          const { i, offset, absOff } = item;
-          const scale = Math.max(0.76, 1 - absOff * 0.14);
-          const w = cardW * scale;
-          const h = cardH * scale;
-          const archDrop = absOff * absOff * 14 * dpr;
-          const x = (cw - w) * 0.5 + offset * spacing;
-          const y = (ch - h) * 0.5 - archDrop;
-
-          gl.viewport(x, y, w, h);
-          gl.activeTexture(gl.TEXTURE0);
-          gl.bindTexture(gl.TEXTURE_2D, textures[i].tex);
-          gl.uniform1i(uTex, 0);
-          gl.uniform1f(uAlpha, Math.max(0.35, 1 - absOff * 0.34));
-          gl.uniform1f(uBlur, Math.min(0.018, absOff * 0.008));
-          gl.uniform1f(uImgAspect, textures[i].aspect);
-          gl.uniform1f(uCardAspect, w / Math.max(1, h));
-          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        }
-
-        requestAnimationFrame(renderGL);
+      function loadAtlasImage(slide) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.decoding = 'async';
+          img.onload = () => resolve(img);
+          img.onerror = () => {
+            if (slide.fallback && !img.dataset.triedAlt) {
+              img.dataset.triedAlt = '1';
+              img.src = slide.fallback;
+            } else {
+              resolve(null);
+            }
+          };
+          img.src = slide.src;
+        });
       }
 
-      requestAnimationFrame(renderGL);
+      // Pack all 9 interior images into a single WebGL texture atlas
+      (async function buildAtlas() {
+        atlasCols = Math.ceil(Math.sqrt(count));
+        atlasRows = Math.ceil(count / atlasCols);
+        let cw = Math.min(820, Math.floor(maxTex / atlasCols));
+        let ch = Math.round(cw / CFG.ratio);
+        if (ch * atlasRows > maxTex) {
+          ch = Math.floor(maxTex / atlasRows);
+          cw = Math.round(ch * CFG.ratio);
+        }
+        const atlasCanvas = document.createElement('canvas');
+        atlasCanvas.width = atlasCols * cw;
+        atlasCanvas.height = atlasRows * ch;
+        const ctx = atlasCanvas.getContext('2d');
+        const imgs = await Promise.all(SLIDES.map(loadAtlasImage));
+        if (!ctx) {
+          activateCssFallback();
+          return;
+        }
+        imgs.forEach((img, i) => {
+          const x = (i % atlasCols) * cw;
+          const y = Math.floor(i / atlasCols) * ch;
+          if (!img || !img.naturalWidth) {
+            ctx.fillStyle = '#4D3C37';
+            ctx.fillRect(x, y, cw, ch);
+            return;
+          }
+          const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+          const w = img.naturalWidth * s;
+          const h = img.naturalHeight * s;
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(x, y, cw, ch);
+          ctx.clip();
+          ctx.drawImage(img, x + (cw - w) / 2, y + (ch - h) / 2, w, h);
+          ctx.restore();
+        });
+
+        try {
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlasCanvas);
+          atlasReady = true;
+          dirty = true;
+        } catch {
+          activateCssFallback();
+        }
+      })();
+
+      window.addEventListener('resize', () => {
+        dirty = true;
+        if (useCssFallback) renderCssFallback();
+      }, { passive: true });
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const tStart = performance.now();
+
+      function renderLoop(now) {
+        if (useCssFallback) return;
+        if (atlasReady && (dirty || (!reduced && CFG.wobble > 0 && inView))) {
+          dirty = false;
+          const pr = getLayoutMetrics();
+          const W = Math.max(1, Math.round(pr.w * dpr));
+          const H = Math.max(1, Math.round(pr.h * dpr));
+          if (canvas.width !== W || canvas.height !== H) {
+            canvas.width = W;
+            canvas.height = H;
+          }
+          const startEdge = Math.min(0.85, (pr.cardW * 0.5) / Math.max(1, pr.half) + 0.02);
+          const yOff = CFG.reflection ? -pr.cardH * 0.12 * dpr : 0;
+
+          gl.viewport(0, 0, W, H);
+          gl.clearColor(0, 0, 0, 0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.uniform2f(u.uRes, W, H);
+          gl.uniform2f(u.uCard, pr.cardW * dpr, pr.cardH * dpr);
+          gl.uniform2f(u.uGrid, atlasCols, atlasRows);
+          gl.uniform1f(u.uPos, pos);
+          gl.uniform1f(u.uStep, pr.step * dpr);
+          gl.uniform1f(u.uRadius, Math.min(CFG.radius, pr.cardW / 2, pr.cardH / 2) * dpr);
+          gl.uniform1f(u.uCount, count);
+          gl.uniform1f(u.uBlur, CFG.blur * dpr);
+          gl.uniform1f(u.uStretch, CFG.stretch / 100);
+          gl.uniform1f(u.uSmear, CFG.smear / 100);
+          gl.uniform1f(u.uRainbow, CFG.rainbow / 100);
+          gl.uniform1f(u.uFade, CFG.fade / 100);
+          gl.uniform1f(u.uFadeY, CFG.fadeY / 100);
+          gl.uniform1f(u.uReflect, CFG.reflection ? 1 : 0);
+          gl.uniform1f(u.uRGap, 10 * dpr);
+          gl.uniform1f(u.uTime, (now - tStart) * 0.001);
+          gl.uniform1f(u.uWobble, reduced ? 0 : CFG.wobble / 100);
+          gl.uniform1f(u.uEdge, pr.half * dpr);
+          gl.uniform1f(u.uYOff, yOff);
+          gl.uniform1f(u.uStart, startEdge);
+          gl.uniform1i(u.uTex, 0);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+        requestAnimationFrame(renderLoop);
+      }
+
+      requestAnimationFrame(renderLoop);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
