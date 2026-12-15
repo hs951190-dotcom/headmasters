@@ -241,6 +241,11 @@
       animation-play-state: paused;
     }
 
+    /* WebGL EdgeBlurCarousel surface */
+    #headmastersEdgeCarousel { touch-action: pan-y; cursor: grab; }
+    #hmCarouselCanvas { display:block; width:100%; height:100%; pointer-events:none; }
+    #hmCarouselFallback { overflow:hidden; pointer-events:none; }
+
     /* EdgeBlurCarousel Caption & Active Dot Progress Transitions */
     .caption-morph {
       transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -655,21 +660,10 @@
             class="relative w-full mx-auto overflow-hidden select-none rounded-3xl border border-antiqueBrass/45 shadow-2xl bg-espressoUmber/20 dark:bg-velvetUmber/70 focus:outline-none focus:ring-2 focus:ring-antiqueBrass"
             style="height: clamp(320px, 44vw, 460px); --autoplay-ms: 3200ms;"
           >
-            <!-- Curved Top & Bottom Optical Lens Masks -->
-            <div
-              aria-hidden="true"
-              class="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[100%] z-20 transition-colors duration-300 bg-softSand dark:bg-velvetUmber"
-              style="top: -68px; width: 138%; height: 108px;"
-            ></div>
-            <div
-              aria-hidden="true"
-              class="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-[100%] z-20 transition-colors duration-300 bg-softSand dark:bg-velvetUmber"
-              style="bottom: -68px; width: 138%; height: 108px;"
-            ></div>
-
             <!-- Interactive Draggable Track -->
-            <div id="hmCarouselViewport" class="relative w-full h-full flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y">
-              <div id="hmCarouselTrack" class="relative w-full h-full flex items-center justify-center"></div>
+            <div id="hmCarouselViewport" class="absolute inset-0 cursor-grab active:cursor-grabbing touch-pan-y">
+              <canvas id="hmCarouselCanvas" class="absolute inset-0 w-full h-full" aria-hidden="true"></canvas>
+              <div id="hmCarouselFallback" class="absolute inset-0 hidden" aria-hidden="true"></div>
             </div>
 
             <!-- Left / Right Navigation Controls -->
@@ -2675,296 +2669,76 @@
       }
     }
 
-    // 9. EdgeBlurCarousel Engine for "Our Glimpse" Interior Gallery
+    // 9. WEBGL LIQUID EDGE-BLUR CAROUSEL — same velocity-driven shader component
     function initHeadmastersEdgeCarousel() {
       const root = document.getElementById('headmastersEdgeCarousel');
-      const viewport = document.getElementById('hmCarouselViewport');
-      const track = document.getElementById('hmCarouselTrack');
-      const dotsWrap = document.getElementById('hmCarouselDots');
+      const canvas = document.getElementById('hmCarouselCanvas');
+      const fallbackEl = document.getElementById('hmCarouselFallback');
+      const dotsEl = document.getElementById('hmCarouselDots');
       const prevBtn = document.getElementById('hmCarouselPrev');
       const nextBtn = document.getElementById('hmCarouselNext');
       const captionWrap = document.getElementById('hmCarouselCaptionWrap');
       const tagEl = document.getElementById('hmCarouselTag');
       const titleEl = document.getElementById('hmCarouselTitle');
       const inspectBtn = document.getElementById('hmCarouselInspectBtn');
-      if (!root || !viewport || !track) return;
+      if (!root || !canvas) return;
 
-      const SLIDES = [
-        {
-          src: 'Screenshot 2026-12-15 215506.jpg',
-          fallback: 'Screenshot 2026-12-15 215831.jpg',
-          tag: 'Zone 01 • Signature Reception',
-          title: 'Cognac Walnut Slats, 3D Brass Letters & Emerald Velvet',
-          zoneIdx: 0
-        },
-        {
-          src: 'Screenshot 2026-12-15 215737.jpg',
-          fallback: 'Screenshot 2026-12-15 220046.jpg',
-          tag: 'Zone 04 • Couture Hair Gallery',
-          title: 'Illuminated Gold Capsule Mirrors & International Brand Bar',
-          zoneIdx: 3
-        },
-        {
-          src: 'Screenshot 2026-12-15 215831.jpg',
-          fallback: 'Screenshot 2026-12-15 215506.jpg',
-          tag: 'Zone 02 • Chandelier Atrium',
-          title: 'Fluted Alabaster Desk & Crystal Chandelier Lobby',
-          zoneIdx: 1
-        },
-        {
-          src: 'Screenshot 2026-12-15 220035.jpg',
-          fallback: 'Screenshot 2026-12-15 220046.jpg',
-          tag: 'Couture Bridal Suite',
-          title: 'VIP Bridal Vanity & Mauve Velvet Lounge',
-          href: '#services-offered'
-        },
-        {
-          src: 'Screenshot 2026-12-15 220028.jpg',
-          fallback: 'Screenshot 2026-12-15 215737.jpg',
-          tag: 'Zone 05 • Hair Spa & Color',
-          title: 'Marble Aisle & pH Laboratories Backwash Bar',
-          zoneIdx: 4
-        },
-        {
-          src: 'Screenshot 2026-12-15 220046.jpg',
-          fallback: 'Screenshot 2026-12-15 215737.jpg',
-          tag: 'Zone 06 • Grand Styling Island',
-          title: 'Crystal Chandeliers & Brass Halo Ring Mirrors',
-          zoneIdx: 5
-        },
-        {
-          src: 'Screenshot 2026-12-15 215842.jpg',
-          fallback: 'Screenshot 2026-12-15 220046.jpg',
-          tag: 'Zone 03 • Men’s Grooming & Styling',
-          title: 'Hydraulic Grooming Chairs & Gold Floating Canopy',
-          zoneIdx: 2
-        },
-        {
-          src: 'Screenshot 2026-12-15 215519.jpg',
-          fallback: 'Screenshot 2026-12-15 215546.jpg',
-          tag: 'Zone 07 • European Hygiene Standards',
-          title: 'Derma-Certified Medi-Aesthetics & Clinical Facial Suite',
-          zoneIdx: 6
-        },
-        {
-          src: 'Screenshot 2026-12-15 215546.jpg',
-          fallback: 'Screenshot 2026-12-15 215506.jpg',
-          tag: '15+ International Academies',
-          title: 'Practical Classroom Theory & Live Salon Mentorship',
-          href: '#academy-hub'
-        }
+      const slides = [
+        { src:'Screenshot 2026-12-15 215506.jpg', fallback:'Screenshot 2026-12-15 215831.jpg', tag:'Zone 01 • Signature Reception', title:'Cognac Walnut Slats, 3D Brass Letters & Emerald Velvet', zoneIdx:0 },
+        { src:'Screenshot 2026-12-15 215737.jpg', fallback:'Screenshot 2026-12-15 220046.jpg', tag:'Zone 04 • Couture Hair Gallery', title:'Illuminated Gold Capsule Mirrors & International Brand Bar', zoneIdx:3 },
+        { src:'Screenshot 2026-12-15 215831.jpg', fallback:'Screenshot 2026-12-15 215506.jpg', tag:'Zone 02 • Chandelier Atrium', title:'Fluted Alabaster Desk & Crystal Chandelier Lobby', zoneIdx:1 },
+        { src:'Screenshot 2026-12-15 220035.jpg', fallback:'Screenshot 2026-12-15 220046.jpg', tag:'Couture Bridal Suite', title:'VIP Bridal Vanity & Mauve Velvet Lounge', href:'#services-offered' },
+        { src:'Screenshot 2026-12-15 220028.jpg', fallback:'Screenshot 2026-12-15 215737.jpg', tag:'Zone 05 • Hair Spa & Color', title:'Marble Aisle & pH Laboratories Backwash Bar', zoneIdx:4 },
+        { src:'Screenshot 2026-12-15 220046.jpg', fallback:'Screenshot 2026-12-15 215737.jpg', tag:'Zone 06 • Grand Styling Island', title:'Crystal Chandeliers & Brass Halo Ring Mirrors', zoneIdx:5 },
+        { src:'Screenshot 2026-12-15 215842.jpg', fallback:'Screenshot 2026-12-15 220046.jpg', tag:'Zone 03 • Men’s Grooming & Styling', title:'Hydraulic Grooming Chairs & Gold Floating Canopy', zoneIdx:2 },
+        { src:'Screenshot 2026-12-15 215519.jpg', fallback:'Screenshot 2026-12-15 215546.jpg', tag:'Zone 07 • European Hygiene Standards', title:'Derma-Certified Medi-Aesthetics & Clinical Facial Suite', zoneIdx:6 },
+        { src:'Screenshot 2026-12-15 215546.jpg', fallback:'Screenshot 2026-12-15 215506.jpg', tag:'15+ International Academies', title:'Practical Classroom Theory & Live Salon Mentorship', href:'#academy-hub' }
       ];
-
-      const total = SLIDES.length;
-      let virtualIndex = 0;
-      let smoothPos = 0;
-      let isDragging = false;
-      let dragStartX = 0;
-      let dragStartPos = 0;
-      let dragMoved = false;
-      let isHovered = false;
-      let lastAutoTick = performance.now();
-      const AUTOPLAY_MS = 3200;
-
-      // Build Slide Cards
-      const cardEls = SLIDES.map((s, idx) => {
-        const card = document.createElement('div');
-        card.className =
-          'absolute top-1/2 left-1/2 rounded-3xl overflow-hidden border-2 border-antiqueBrass/65 shadow-2xl bg-espressoUmber will-change-transform';
-        card.style.width = 'clamp(250px, 42vw, 490px)';
-        card.style.height = '84%';
-        card.innerHTML = `
-          <img
-            src="${s.src}"
-            alt="${s.title}"
-            draggable="false"
-            onerror="handleRealPhotoFallback(this, '${s.fallback}', '${s.tag}')"
-            class="w-full h-full object-cover pointer-events-none"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-deepUmber/85 via-deepUmber/10 to-transparent pointer-events-none"></div>
-          <div class="absolute bottom-5 left-5 right-5 text-warmAlabaster pointer-events-none">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-antiqueBrass block">${s.tag}</span>
-            <p class="font-editorial text-sm sm:text-base font-bold truncate">${s.title}</p>
-          </div>
-        `;
-        card.addEventListener('click', () => {
-          if (dragMoved) return;
-          const activeMod = ((virtualIndex % total) + total) % total;
-          if (idx !== activeMod) {
-            goToSlide(idx);
-          } else if (typeof s.zoneIdx === 'number') {
-            inspectInteriorZone(s.zoneIdx);
-          } else if (s.href) {
-            document.querySelector(s.href)?.scrollIntoView({ behavior: 'smooth' });
-          }
-        });
-        track.appendChild(card);
-        return card;
-      });
-
-      function renderDots(activeMod) {
-        if (!dotsWrap) return;
-        dotsWrap.innerHTML = SLIDES.map(
-          (_, i) => `
-          <button
-            type="button"
-            role="tab"
-            aria-selected="${i === activeMod}"
-            aria-label="Slide ${i + 1}"
-            data-slide-dot="${i}"
-            class="h-2 rounded-full overflow-hidden transition-all duration-300 ${
-              i === activeMod ? 'w-8 bg-antiqueBrass/30' : 'w-2 bg-antiqueBrass/35 hover:bg-antiqueBrass/60'
-            }"
-          >
-            ${i === activeMod ? '<span class="dot-progress-bar block h-full w-full bg-cognacWalnut dark:bg-antiqueBrass"></span>' : ''}
-          </button>
-        `
-        ).join('');
+      const cfg = { visible:3, mobileVisible:1.4, gap:44, ratio:.82, radius:22, blur:18, stretch:60, smear:60, rainbow:65, wobble:20, fade:6, fadeY:10, interval:2.3, duration:.9 };
+      const count=slides.length, mod=(n,m)=>((n%m)+m)%m, clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+      const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const VERT='attribute vec2 aPos; void main(){gl_Position=vec4(aPos,0.,1.);}';
+      const FRAG=`precision highp float;
+        uniform vec2 uRes,uCard,uGrid; uniform float uPos,uStep,uRadius,uCount,uBlur,uStretch,uSmear,uRainbow,uFade,uFadeY,uTime,uWobble,uEdge,uStart,uVel; uniform sampler2D uTex;
+        float box(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+        vec4 card(vec2 q){vec2 c=uRes*.5;float f=(q.x-c.x)/uStep+uPos;float si=floor(f+.5);vec2 l=vec2((f-si)*uStep,q.y-c.y);vec2 hb=uCard*.5;float a=clamp(.5-box(l,hb,uRadius),0.,1.);if(a<=0.)return vec4(0.);float idx=mod(si,uCount);float col=mod(idx,uGrid.x);float row=floor(idx/uGrid.x);vec2 uv=clamp(l/uCard+.5,.002,.998);return vec4(texture2D(uTex,(vec2(col,row)+uv)/uGrid).rgb*a,a);}
+        vec2 warp(vec2 d,float k,float e){float e2=e*e;float ny=min(abs(d.y)/max(1.,uCard.y*.5),1.6);float sy=d.y/(1.+uStretch*e2*k*(.45+.55*ny));float sx=d.x*(1.-uSmear*e2*k*.45);sx+=uWobble*e*uCard.x*.05*sin(d.y*6./uCard.y+uTime*1.3);sy+=uWobble*e*uCard.y*.03*sin(d.x*4./uCard.x-uTime*1.1);return uRes*.5+vec2(sx,sy);}
+        void main(){vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);vec2 d=p-uRes*.5;float speed=clamp(abs(uVel)*.55,0.,.75);float e=clamp(smoothstep(uStart,1.1,abs(d.x)/uEdge)+speed*.42,0.,1.25);vec4 col;
+        if(e<.003)col=card(p);else{vec3 acc=vec3(0.),ws=vec3(0.);float asum=0.;float dir=abs(uVel)>.02?sign(uVel):(d.x<0.?-1.:1.);float blur=uBlur*(1.+speed*1.15);for(int i=0;i<12;i++){float t=float(i)/11.;float k=1.+(t-.5)*uRainbow*(.9+speed*.5);vec2 j=vec2((t-.5)*blur*e*2.*dir,(fract(t*7.13)-.5)*uBlur*e*.7);vec4 sm=card(warp(d+j,k,e));vec3 w=vec3(1.-smoothstep(0.,.55,t),1.-abs(t-.5)*1.8,smoothstep(.45,1.,t));w=mix(vec3(1.),max(w,0.),clamp(uRainbow,0.,1.));acc+=sm.rgb*w;ws+=w;asum+=sm.a;}col=vec4(acc/max(ws,vec3(.0001)),asum/12.);}
+        float fx=p.x/uRes.x,fy=p.y/uRes.y;col*=smoothstep(0.,max(uFadeY,.0001),fy)*smoothstep(0.,max(uFadeY,.0001),1.-fy);col*=smoothstep(0.,max(uFade,.0001),fx)*smoothstep(0.,max(uFade,.0001),1.-fx);gl_FragColor=col;}`;
+      const uniforms=['uRes','uCard','uGrid','uPos','uStep','uRadius','uCount','uBlur','uStretch','uSmear','uRainbow','uFade','uFadeY','uTime','uWobble','uEdge','uStart','uVel','uTex'];
+      const gl=canvas.getContext('webgl',{premultipliedAlpha:true,antialias:false,alpha:true});
+      let program=null, texture=null, U={}, atlas=null, useFallback=!gl;
+      if(gl){
+        const compile=(type,src)=>{const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);return gl.getShaderParameter(sh,gl.COMPILE_STATUS)?sh:null;};
+        const vs=compile(gl.VERTEX_SHADER,VERT),fs=compile(gl.FRAGMENT_SHADER,FRAG);
+        if(vs&&fs){program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(gl.getProgramParameter(program,gl.LINK_STATUS)){gl.useProgram(program);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const a=gl.getAttribLocation(program,'aPos');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);uniforms.forEach(n=>U[n]=gl.getUniformLocation(program,n));}else useFallback=true;}else useFallback=true;
       }
-
-      dotsWrap?.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-slide-dot]');
-        if (!btn) return;
-        goToSlide(Number(btn.dataset.slideDot));
-      });
-
-      function updateCaption(activeMod) {
-        const s = SLIDES[activeMod];
-        if (!s) return;
-        if (captionWrap) {
-          captionWrap.classList.add('is-swapping');
-          setTimeout(() => {
-            if (tagEl) tagEl.textContent = s.tag;
-            if (titleEl) titleEl.textContent = s.title;
-            captionWrap.classList.remove('is-swapping');
-          }, 140);
-        }
-        if (inspectBtn) {
-          inspectBtn.textContent = typeof s.zoneIdx === 'number' ? 'Inspect Space Specs' : 'Explore Section';
-          inspectBtn.onclick = () => {
-            if (typeof s.zoneIdx === 'number') {
-              inspectInteriorZone(s.zoneIdx);
-            } else if (s.href) {
-              document.querySelector(s.href)?.scrollIntoView({ behavior: 'smooth' });
-            }
-          };
-        }
-        renderDots(activeMod);
-      }
-
-      function goToSlide(targetMod) {
-        const currentMod = ((virtualIndex % total) + total) % total;
-        let diff = targetMod - currentMod;
-        if (diff > total / 2) diff -= total;
-        if (diff < -total / 2) diff += total;
-        virtualIndex += diff;
-        lastAutoTick = performance.now();
-        updateCaption(((virtualIndex % total) + total) % total);
-      }
-
-      function stepSlide(delta) {
-        virtualIndex += delta;
-        lastAutoTick = performance.now();
-        updateCaption(((virtualIndex % total) + total) % total);
-      }
-
-      prevBtn?.addEventListener('click', () => stepSlide(-1));
-      nextBtn?.addEventListener('click', () => stepSlide(1));
-
-      root.addEventListener('mouseenter', () => {
-        isHovered = true;
-      });
-      root.addEventListener('mouseleave', () => {
-        isHovered = false;
-        lastAutoTick = performance.now();
-      });
-      root.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          stepSlide(-1);
-        } else if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          stepSlide(1);
-        }
-      });
-
-      viewport.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('button')) return;
-        isDragging = true;
-        dragMoved = false;
-        dragStartX = e.clientX;
-        dragStartPos = smoothPos;
-        viewport.setPointerCapture(e.pointerId);
-      });
-
-      viewport.addEventListener('pointermove', (e) => {
-        if (!isDragging) return;
-        const dx = e.clientX - dragStartX;
-        if (Math.abs(dx) > 6) dragMoved = true;
-        const stepPx = Math.max(240, viewport.clientWidth * 0.42);
-        smoothPos = dragStartPos - dx / stepPx;
-      });
-
-      function endDrag(e) {
-        if (!isDragging) return;
-        isDragging = false;
-        try {
-          viewport.releasePointerCapture(e.pointerId);
-        } catch {}
-        virtualIndex = Math.round(smoothPos);
-        lastAutoTick = performance.now();
-        updateCaption(((virtualIndex % total) + total) % total);
-      }
-
-      viewport.addEventListener('pointerup', endDrag);
-      viewport.addEventListener('pointercancel', endDrag);
-
-      updateCaption(0);
-
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      function animateCarousel(now) {
-        if (!reduced && !isDragging && !isHovered && now - lastAutoTick >= AUTOPLAY_MS) {
-          stepSlide(1);
-        }
-
-        if (!isDragging) {
-          smoothPos += (virtualIndex - smoothPos) * 0.14;
-        }
-
-        const spacing = Math.min(460, Math.max(230, viewport.clientWidth * 0.42));
-
-        for (let i = 0; i < total; i++) {
-          let offset = (i - smoothPos) % total;
-          if (offset > total / 2) offset -= total;
-          if (offset < -total / 2) offset += total;
-
-          const absOff = Math.abs(offset);
-          const card = cardEls[i];
-
-          if (absOff > 2.4) {
-            card.style.opacity = '0';
-            card.style.pointerEvents = 'none';
-            continue;
-          }
-
-          const translateX = offset * spacing;
-          const scale = Math.max(0.76, 1 - absOff * 0.14);
-          const blurPx = Math.min(7, absOff * 3.4);
-          const opacity = Math.max(0.32, 1 - absOff * 0.34);
-          const zIndex = Math.round(20 - absOff * 5);
-
-          card.style.transform = `translate3d(calc(-50% + ${translateX}px), -50%, 0) scale(${scale})`;
-          card.style.filter = absOff > 0.05 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
-          card.style.opacity = opacity.toFixed(3);
-          card.style.zIndex = String(zIndex);
-          card.style.pointerEvents = 'auto';
-        }
-
-        requestAnimationFrame(animateCarousel);
-      }
-
-      requestAnimationFrame(animateCarousel);
+      let pos=0,target=0,vel=0,active=0,raf=0,dirty=true,dragging=false,hovered=false,inView=true,autoTimer=0;
+      function metrics(){const r=root.getBoundingClientRect(),w=r.width||1000,h=r.height||440,small=w<810,shown=small?cfg.mobileVisible:cfg.visible,g=small?cfg.gap*.5:cfg.gap;let cw=w/shown-g,ch=cw/cfg.ratio;if(ch>h*.78){ch=h*.78;cw=ch*cfg.ratio;}return{w,h,cw,ch,step:cw+g,half:w/2};}
+      function caption(i){const s=slides[i];captionWrap?.classList.add('is-swapping');setTimeout(()=>{if(tagEl)tagEl.textContent=s.tag;if(titleEl)titleEl.textContent=s.title;captionWrap?.classList.remove('is-swapping');},140);if(inspectBtn){inspectBtn.textContent=typeof s.zoneIdx==='number'?'Inspect Space Specs':'Explore Section';inspectBtn.onclick=()=>{if(typeof s.zoneIdx==='number')inspectInteriorZone(s.zoneIdx);else if(s.href)document.querySelector(s.href)?.scrollIntoView({behavior:'smooth'});};}}
+      function dots(){if(!dotsEl)return;dotsEl.innerHTML=slides.map((s,i)=>`<button type="button" data-dot="${i}" aria-label="Go to ${s.tag}" aria-current="${i===active}" class="relative h-2.5 rounded-full overflow-hidden transition-all ${i===active?'w-9 bg-antiqueBrass/30':'w-2.5 bg-antiqueBrass/35 hover:bg-antiqueBrass/70'}">${i===active?'<span class="dot-progress-bar block h-full w-full bg-antiqueBrass"></span>':''}</button>`).join('');dotsEl.querySelectorAll('[data-dot]').forEach(b=>b.addEventListener('click',()=>goTo(Number(b.dataset.dot))));}
+      function setPos(v,vv=0){pos=v;vel=vv;dirty=true;const n=mod(Math.round(v),count);if(n!==active){active=n;caption(active);dots();}if(useFallback)drawFallback();}
+      function drawFallback(){if(!fallbackEl)return;const m=metrics(),range=4;let html='';for(let n=Math.floor(pos)-range;n<=Math.ceil(pos)+range;n++){const s=slides[mod(n,count)],x=(n-pos)*m.step,d=Math.abs(n-pos),edge=Math.min(Math.abs(x)/Math.max(m.half,m.step*1.5),1.25),blur=cfg.blur*Math.pow(edge,1.6)+Math.min(Math.abs(vel)*4.5,6),scale=Math.max(.88,1.03-d*.08),opacity=Math.max(.35,1-d*.28);html+=`<div class="absolute left-1/2 top-1/2 overflow-hidden shadow-2xl" style="width:${m.cw}px;height:${m.ch}px;margin-left:${-m.cw/2}px;margin-top:${-m.ch/2}px;border-radius:${cfg.radius}px;opacity:${opacity};transform:translate3d(${x}px,0,0) scale(${scale}) scaleY(${1+(cfg.stretch/100)*edge*edge*.35});filter:blur(${blur}px)"><img src="${encodeURI(s.src)}" onerror="this.onerror=null;this.src='${encodeURI(s.fallback)}'" class="w-full h-full object-cover" draggable="false"><div class="absolute inset-0 bg-gradient-to-t from-deepUmber/80 to-transparent"></div><p class="absolute bottom-4 left-4 right-4 text-warmAlabaster text-xs font-bold">${s.title}</p></div>`;}fallbackEl.innerHTML=html;}
+      function loadImage(src){return new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=encodeURI(src);});}
+      async function buildAtlas(){const cols=Math.ceil(Math.sqrt(count)),rows=Math.ceil(count/cols),max=Math.min(4096,gl.getParameter(gl.MAX_TEXTURE_SIZE)||2048);let cw=Math.min(900,Math.floor(max/cols)),ch=Math.round(cw/cfg.ratio);if(ch*rows>max){ch=Math.floor(max/rows);cw=Math.round(ch*cfg.ratio);}const off=document.createElement('canvas');off.width=cols*cw;off.height=rows*ch;const c=off.getContext('2d');const loaded=await Promise.all(slides.map(s=>loadImage(s.src)));loaded.forEach((im,i)=>{const x=i%cols*cw,y=Math.floor(i/cols)*ch;if(!im){const f=c.createLinearGradient(x,y,x+cw,y+ch);f.addColorStop(0,'#241b18');f.addColorStop(1,'#a05e32');c.fillStyle=f;c.fillRect(x,y,cw,ch);return;}const scale=Math.max(cw/im.naturalWidth,ch/im.naturalHeight),w=im.naturalWidth*scale,h=im.naturalHeight*scale;c.save();c.beginPath();c.rect(x,y,cw,ch);c.clip();c.drawImage(im,x+(cw-w)/2,y+(ch-h)/2,w,h);c.restore();});return{canvas:off,cols,rows};}
+      function drawGL(t){if(!gl||!atlas||useFallback)return;const m=metrics(),dpr=Math.min(devicePixelRatio||1,1.5),w=Math.max(1,Math.round(m.w*dpr)),h=Math.max(1,Math.round(m.h*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(U.uRes,w,h);gl.uniform2f(U.uCard,m.cw*dpr,m.ch*dpr);gl.uniform2f(U.uGrid,atlas.cols,atlas.rows);gl.uniform1f(U.uPos,pos);gl.uniform1f(U.uStep,m.step*dpr);gl.uniform1f(U.uRadius,cfg.radius*dpr);gl.uniform1f(U.uCount,count);gl.uniform1f(U.uBlur,cfg.blur*dpr);gl.uniform1f(U.uStretch,cfg.stretch/100);gl.uniform1f(U.uSmear,cfg.smear/100);gl.uniform1f(U.uRainbow,cfg.rainbow/100);gl.uniform1f(U.uFade,cfg.fade/100);gl.uniform1f(U.uFadeY,cfg.fadeY/100);gl.uniform1f(U.uTime,t/1000);gl.uniform1f(U.uWobble,reduceMotion?0:cfg.wobble/100);gl.uniform1f(U.uEdge,m.half*dpr);gl.uniform1f(U.uStart,Math.min(.85,m.cw*.5/Math.max(1,m.half)+.02));gl.uniform1f(U.uVel,vel);gl.uniform1i(U.uTex,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+      function goTo(to,fast=false){target=to;if(raf)cancelAnimationFrame(raf);clearTimeout(autoTimer);const from=pos,ms=reduceMotion?220:(fast?550:cfg.duration*1000),t0=performance.now();const frame=now=>{const p=clamp((now-t0)/ms,0,1),e=1-Math.pow(1-p,4),next=from+(to-from)*e;vel=(next-pos)*16.67*4;setPos(next,p<1?vel:0);if(p<1)raf=requestAnimationFrame(frame);else{raf=0;vel=0;scheduleAuto();}};raf=requestAnimationFrame(frame);}
+      function scheduleAuto(){clearTimeout(autoTimer);if(!inView||dragging||hovered||reduceMotion)return;autoTimer=setTimeout(()=>goTo(Math.round(target)+1),(cfg.interval+cfg.duration)*1000);}
+      function fallback(){useFallback=true;canvas.style.display='none';fallbackEl?.classList.remove('hidden');drawFallback();}
+      if(!useFallback){buildAtlas().then(a=>{if(!a){fallback();return;}atlas=a;gl.bindTexture(gl.TEXTURE_2D,texture);try{gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,a.canvas);dirty=true;}catch(e){fallback();}});}else fallback();
+      function loop(t){if(!useFallback&&inView&&(dirty||(!reduceMotion&&cfg.wobble>0)||Math.abs(vel)>.001)){drawGL(t);dirty=false;}requestAnimationFrame(loop);}requestAnimationFrame(loop);
+      let drag={on:false,x:0,start:0,lastX:0,lastT:0,v:0,moved:false};
+      root.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button'))return;if(raf)cancelAnimationFrame(raf);clearTimeout(autoTimer);drag={on:true,x:e.clientX,start:pos,lastX:e.clientX,lastT:performance.now(),v:0,moved:false};dragging=true;root.style.cursor='grabbing';root.setPointerCapture(e.pointerId);});
+      root.addEventListener('pointermove',e=>{if(!drag.on)return;const now=performance.now(),dx=e.clientX-drag.x;if(Math.abs(dx)>6)drag.moved=true;drag.v=(e.clientX-drag.lastX)/Math.max(1,now-drag.lastT);drag.lastX=e.clientX;drag.lastT=now;setPos(drag.start-dx/metrics().step,-drag.v*3.5);});
+      function endDrag(){if(!drag.on)return;drag.on=false;dragging=false;root.style.cursor='grab';const fling=clamp((-drag.v*260)/metrics().step,-2,2);goTo(Math.round(pos+fling),true);}
+      root.addEventListener('pointerup',endDrag);root.addEventListener('pointercancel',endDrag);
+      prevBtn?.addEventListener('click',()=>goTo(Math.round(target)-1));nextBtn?.addEventListener('click',()=>goTo(Math.round(target)+1));
+      root.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goTo(Math.round(target)+1);}if(e.key==='ArrowLeft'){e.preventDefault();goTo(Math.round(target)-1);}});
+      root.addEventListener('mouseenter',()=>{hovered=true;clearTimeout(autoTimer);});root.addEventListener('mouseleave',()=>{hovered=false;scheduleAuto();});
+      window.addEventListener('resize',()=>{dirty=true;if(useFallback)drawFallback();});
+      if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{inView=e.isIntersecting;if(inView){dirty=true;scheduleAuto();}else clearTimeout(autoTimer);},{threshold:.05}).observe(root);
+      caption(0);dots();scheduleAuto();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
